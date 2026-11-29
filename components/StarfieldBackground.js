@@ -12,8 +12,8 @@ import { isPhone } from "../lib/phone";
  * Reduced motion skips the whole thing — the render loop never starts, and
  * the CSS hides the canvas so the flat `--bg` background stands alone.
  *
- * The WebGPU renderer is fetched after mount, and only where WebGPU exists,
- * so it never weighs on first paint and never downloads where it cannot run.
+ * The renderer and its star catalog are fetched after mount, and only where
+ * they will run, so they never weigh on first paint.
  */
 export default function StarfieldBackground() {
   const canvasRef = useRef(null);
@@ -22,7 +22,7 @@ export default function StarfieldBackground() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!navigator.gpu || isPhone()) return;
+    if (isPhone()) return;
 
     let stop = null;
     let cancelled = false;

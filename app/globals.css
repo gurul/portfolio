@@ -157,14 +157,13 @@ a {
   text-underline-offset: 0.18em;
 }
 
-/* Starfield background (StarfieldBackground): a fixed WebGPU canvas behind
+/* Starfield background (StarfieldBackground): a fixed canvas behind
    every layer. z-index 0 (never negative: a negative z-index paints between
    the html and body backgrounds, so body's opaque --bg would cover it) and
    first-in-DOM keeps it above the page background but below the z-0 ascii
-   art, the z-1 shell, and everything else. The surface composites
-   premultiplied, so everywhere that isn't a star stays the theme's --bg.
-   Joins the intro choreography late and slowly. Without WebGPU the canvas
-   never draws and the flat --bg stands alone. */
+   art, the z-1 shell, and everything else. The canvas is transparent, so
+   everywhere that isn't a star stays the theme's --bg. Joins the intro
+   choreography late and slowly. */
 .star-bg {
   position: fixed;
   inset: 0;
