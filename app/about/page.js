@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import ExperiencingNarratives from "../../components/ExperiencingNarratives";
 import PageScaffold from "../../components/PageScaffold";
 import { getYearContributionCount } from "../../lib/github";
-import { INSPIRATION_LINKS, NAME_LINK, PERSON, PROFILES } from "../../lib/content";
+import { INSPIRATION_LINKS, NAME_LINK, PERSON, PERSON_DESCRIPTION, PROFILES } from "../../lib/content";
 import { buildPageMetadata } from "../../lib/metadata";
 import { JsonLd } from "../../lib/structuredData";
 
@@ -52,8 +52,7 @@ const NARRATIVES = [
 export const revalidate = 3600;
 export const metadata = buildPageMetadata({
   path: "/about",
-  description:
-    "Gurucharan Lingamallu (Guru) builds at the intersection of AI, memory, human experience, and the physical world and studied Computer Science at the University of Washington.",
+  description: PERSON_DESCRIPTION,
 });
 
 export default async function AboutPage() {
