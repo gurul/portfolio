@@ -9,7 +9,7 @@ export const metadata = buildPageMetadata({
   path: "/communities",
   title: "communities",
   description:
-    "Communities built and led by Gurucharan Lingamallu (Guru): Shapers AI, AI Collective Seattle and CSEED.",
+    "Communities built and led by Gurucharan Lingamallu (Guru): Shapers AI, AI Collective Seattle, Global Shapers and CSEED.",
 });
 
 export default function CommunitiesPage() {
