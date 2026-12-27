@@ -1,6 +1,3 @@
-"use client";
-
-import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
 // Locked routes have no scroll, so copy taller than the viewport — a short
@@ -154,8 +151,7 @@ function viewportHeight() {
   return vv ? vv.height * vv.scale : window.innerHeight;
 }
 
-export default function FitViewport() {
-  const pathname = usePathname();
+export default function FitViewport({ pathname }) {
 
   useEffect(() => {
     const html = document.documentElement;

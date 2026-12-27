@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useLayoutEffect } from "react";
 import { decodeSweep } from "../lib/textDecode";
 
@@ -17,6 +15,9 @@ const useClientLayoutEffect =
 // run) from losing their sweep.
 const doneKeys = new Set();
 
+/** @param {{ selector: string, exclude?: string, reveal?: string, once?: string,
+ *  perPath?: boolean, doneEvent?: string, finalEvent?: string,
+ *  finalLeadEvent?: string, finalUnless?: string }} props */
 export default function DecodeIntro({
   selector,
   exclude,

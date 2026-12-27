@@ -1,8 +1,5 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Link } from "vessel-react";
 
 const items = [
   { href: "/about", label: "about" },
@@ -15,11 +12,13 @@ const SWIPE_MIN_X = 56;
 const SWIPE_MAX_SLOPE = 1.6;
 const SWIPE_HINT_KEY = "swipe-hint-done";
 
-export default function SiteNav() {
+export default function SiteNav({ pathname: rawPathname }) {
   // The root serves the about page, so it lights the about tab.
-  const rawPathname = usePathname();
   const pathname = rawPathname === "/" ? "/about" : rawPathname;
-  const router = useRouter();
+  // Vessel has no router.push; its client router follows clicks on Link
+  // anchors, so a swipe clicks the matching side link.
+  const prevRef = useRef(null);
+  const nextRef = useRef(null);
   const [showHint, setShowHint] = useState(false);
 
   const index = items.findIndex((item) => item.href === pathname);
@@ -68,7 +67,7 @@ export default function SiteNav() {
         window.localStorage.setItem(SWIPE_HINT_KEY, "1");
       } catch {}
       setShowHint(false);
-      router.push(dx < 0 ? next.href : prev.href);
+      (dx < 0 ? nextRef : prevRef).current?.click();
     };
 
     document.addEventListener("touchstart", onTouchStart, { passive: true });
@@ -78,7 +77,7 @@ export default function SiteNav() {
       document.removeEventListener("touchstart", onTouchStart);
       document.removeEventListener("touchend", onTouchEnd);
     };
-  }, [prev, next, router]);
+  }, [prev, next]);
 
   return (
     <>
@@ -115,7 +114,7 @@ export default function SiteNav() {
           aria-label="Primary"
         >
           <div className="swipe-nav__row">
-            <Link href={prev.href} className="swipe-nav__side">
+            <Link ref={prevRef} href={prev.href} className="swipe-nav__side">
               <span className="swipe-nav__chevron" aria-hidden="true">
                 ‹
               </span>{" "}
@@ -130,7 +129,7 @@ export default function SiteNav() {
             <span className="site-nav__separator" aria-hidden="true">
               /
             </span>
-            <Link href={next.href} className="swipe-nav__side">
+            <Link ref={nextRef} href={next.href} className="swipe-nav__side">
               {next.label}{" "}
               <span className="swipe-nav__chevron" aria-hidden="true">
                 ›

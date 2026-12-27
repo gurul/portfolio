@@ -1,0 +1,7 @@
+{
+  "trailingSlash": "never",
+  "redirects": [
+    { "source": "/software", "destination": "/projects", "permanent": true },
+    { "source": "/hardware", "destination": "/projects", "permanent": true }
+  ]
+}

@@ -6,10 +6,15 @@
   --rule: rgba(255, 255, 255, 0.08);
   --crosshair: rgba(255, 255, 255, 0.32);
   /* Points of the helix rails — the theme's secondary color. Read by CSS for
-     the meteor heads and by CrosshairHelix for the point cloud itself. */
+     the ignition flash and by CrosshairHelix for the point cloud itself. */
   --crosshair-dot: 255, 255, 255;
   /* Thickness of each helix rail's canvas, across the line. */
   --crosshair-rail: 18px;
+  /* The draw-in. The easing starts slowly so each line is seen leaving its
+     edge of the screen. The sun ignites as it ends: keep the duration in step
+     with SUN_IGNITE_MS in CrosshairHelix. */
+  --crosshair-draw: 1700ms;
+  --crosshair-draw-ease: cubic-bezier(0.6, 0, 0.25, 1);
   /* Sun that sits on the crosshair intersection */
   --sun-core: 255, 255, 255;
   --sun-glow: 255, 255, 255;
@@ -294,7 +299,7 @@ html.intro-ready .star-bg {
    on the crosshair axis. The rail is wider than the coil so the cursor swell
    has somewhere to go without clipping; the canvas is transparent, so the extra
    width costs nothing. The draw-in and flash below are unchanged — the helix is
-   revealed by the same meteors on the same curve the dots were. */
+   revealed by the phoenixes on the same curve the dots were. */
 .crosshair__line--v {
   top: 0;
   left: var(--crosshair-x);
@@ -302,8 +307,8 @@ html.intro-ready .star-bg {
   height: 100%;
   transform: translateX(-50%);
   animation:
-    crosshair-draw-v 900ms cubic-bezier(0.22, 1, 0.36, 1) both,
-    crosshair-flash 900ms ease-out 900ms both;
+    crosshair-draw-v var(--crosshair-draw) var(--crosshair-draw-ease) both,
+    crosshair-flash 900ms ease-out var(--crosshair-draw) both;
 }
 
 .crosshair__line--h {
@@ -313,8 +318,8 @@ html.intro-ready .star-bg {
   height: var(--crosshair-rail, 18px);
   transform: translateY(-50%);
   animation:
-    crosshair-draw-h 900ms cubic-bezier(0.22, 1, 0.36, 1) both,
-    crosshair-flash 900ms ease-out 900ms both;
+    crosshair-draw-h var(--crosshair-draw) var(--crosshair-draw-ease) both,
+    crosshair-flash 900ms ease-out var(--crosshair-draw) both;
 }
 
 .crosshair__helix {
@@ -341,120 +346,168 @@ html.intro-ready .star-bg {
   }
 }
 
-/* Meteor heads riding the reveal edge of each line; the trailing
-   box-shadows form the comet tail. Movement must keep the same
-   duration + easing as the crosshair-draw animations to stay in sync. */
-.crosshair::before,
-.crosshair::after {
+/* A phoenix rides the reveal edge of each line (CrosshairPhoenix). It moves on
+   the compositor: it sits at the start edge and translates by the full
+   height/width of .crosshair (cqh/cqw), with the same duration and easing as
+   crosshair-draw so it stays on the tip. It flies a little ahead of the tip, so
+   the line trails from its tail instead of running under its body. */
+.crosshair {
+  container-type: size;
+}
+
+.crosshair__phoenix {
+  /* The wingspan, near enough: the wings fill the box. */
+  --size: 25px;
+  --lead: 9px;
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+}
+
+.crosshair__phoenix--v {
+  top: var(--lead);
+  left: var(--crosshair-x);
+  animation:
+    crosshair-phoenix-v var(--crosshair-draw) var(--crosshair-draw-ease) both,
+    crosshair-phoenix-enter 180ms ease-out backwards,
+    crosshair-phoenix-settle 350ms ease-out var(--crosshair-draw) forwards;
+}
+
+.crosshair__phoenix--h {
+  top: var(--crosshair-y);
+  left: var(--lead);
+  animation:
+    crosshair-phoenix-h var(--crosshair-draw) var(--crosshair-draw-ease) both,
+    crosshair-phoenix-enter 180ms ease-out backwards,
+    crosshair-phoenix-settle 350ms ease-out var(--crosshair-draw) forwards;
+}
+
+/* The halo, and a streak of light down the line behind the tail (the bird
+   faces up here, so behind is down). Gradients, not filters: they cost nothing
+   to move. The stops follow a bell curve, so no edge shows. */
+.crosshair__phoenix::before,
+.crosshair__phoenix::after {
   content: "";
   position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  /* Soft glowing core — a radial falloff, not a hard-edged dot. */
+}
+
+.crosshair__phoenix::before {
+  inset: -80%;
   background: radial-gradient(
-    circle,
-    rgba(var(--crosshair-dot), 0.95) 0%,
-    rgba(var(--crosshair-dot), 0.55) 35%,
-    rgba(var(--crosshair-dot), 0) 75%
+    closest-side,
+    rgba(255, 255, 255, 0.42),
+    rgba(255, 255, 255, 0.27) 22%,
+    rgba(255, 255, 255, 0.11) 45%,
+    rgba(255, 255, 255, 0.03) 70%,
+    rgba(255, 255, 255, 0)
   );
 }
 
-.crosshair::before {
-  left: calc(var(--crosshair-x) - 1.5px);
-  /* Head halo + a tail of progressively softer, dimmer glows above it. */
-  box-shadow:
-    0 0 4px 1px rgba(var(--crosshair-dot), 0.55),
-    0 0 12px 3px rgba(var(--crosshair-dot), 0.3),
-    0 0 24px 6px rgba(var(--crosshair-dot), 0.14),
-    0 -8px 10px 1px rgba(var(--crosshair-dot), 0.18),
-    0 -18px 16px 2px rgba(var(--crosshair-dot), 0.1),
-    0 -32px 22px 3px rgba(var(--crosshair-dot), 0.05);
-  animation:
-    crosshair-meteor-v 900ms cubic-bezier(0.22, 1, 0.36, 1) both,
-    crosshair-meteor-settle 350ms ease-out 900ms forwards;
+.crosshair__phoenix::after {
+  top: 70%;
+  left: 50%;
+  width: 40%;
+  height: 340%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    50% 100% at 50% 0,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.24) 35%,
+    rgba(255, 255, 255, 0.06) 70%,
+    rgba(255, 255, 255, 0)
+  );
 }
 
-.crosshair::after {
-  top: calc(var(--crosshair-y) - 1.5px);
-  box-shadow:
-    0 0 4px 1px rgba(var(--crosshair-dot), 0.55),
-    0 0 12px 3px rgba(var(--crosshair-dot), 0.3),
-    0 0 24px 6px rgba(var(--crosshair-dot), 0.14),
-    -8px 0 10px 1px rgba(var(--crosshair-dot), 0.18),
-    -18px 0 16px 2px rgba(var(--crosshair-dot), 0.1),
-    -32px 0 22px 3px rgba(var(--crosshair-dot), 0.05);
-  animation:
-    crosshair-meteor-h 900ms cubic-bezier(0.22, 1, 0.36, 1) both,
-    crosshair-meteor-settle 350ms ease-out 900ms forwards;
+.crosshair__phoenix-bird {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.7));
 }
 
-@keyframes crosshair-meteor-v {
+/* The flight, timed to the trip: two beats to leave the edge, wings folded back
+   and plume drawn out at top speed, then spread wide to land. */
+.crosshair__phoenix-wing {
+  transform-origin: 4px -10px;
+  animation: crosshair-phoenix-wing var(--crosshair-draw) ease-in-out both;
+}
+
+.crosshair__phoenix-tail {
+  transform-origin: 0 8px;
+  animation: crosshair-phoenix-tail var(--crosshair-draw) ease-in-out both;
+}
+
+@keyframes crosshair-phoenix-wing {
+  0%,
+  20% {
+    transform: none;
+  }
+  10%,
+  29% {
+    transform: rotate(14deg) scaleX(0.68);
+  }
+  37% {
+    transform: rotate(4deg) scaleX(0.96);
+  }
+  52% {
+    transform: rotate(40deg) scaleX(0.86);
+  }
+  80%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes crosshair-phoenix-tail {
+  0%,
+  30%,
+  85%,
+  100% {
+    transform: none;
+  }
+  52% {
+    transform: scale(0.7, 1.25);
+  }
+}
+
+@keyframes crosshair-phoenix-v {
   from {
-    top: -2px;
+    transform: translateY(0) rotate(180deg);
   }
   to {
-    top: calc(100% - 2px);
+    transform: translateY(100cqh) rotate(180deg);
   }
 }
 
-@keyframes crosshair-meteor-h {
+@keyframes crosshair-phoenix-h {
   from {
-    left: -2px;
+    transform: translateX(0) rotate(90deg);
   }
   to {
-    left: calc(100% - 2px);
+    transform: translateX(100cqw) rotate(90deg);
   }
 }
 
-/* Same path, on the compositor: each head stays at its start edge and
-   translates by the full height/width of .crosshair (cqh/cqw), so the
-   motion no longer runs layout on the main thread every frame while the
-   page hydrates. Browsers without container units keep top/left above. */
-@supports (width: 1cqw) {
-  .crosshair {
-    container-type: size;
-  }
-
-  .crosshair::before {
-    top: -2px;
-    animation-name: crosshair-meteor-v-t, crosshair-meteor-settle;
-  }
-
-  .crosshair::after {
-    left: -2px;
-    animation-name: crosshair-meteor-h-t, crosshair-meteor-settle;
-  }
-}
-
-@keyframes crosshair-meteor-v-t {
+@keyframes crosshair-phoenix-enter {
   from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(100cqh);
+    opacity: 0;
   }
 }
 
-@keyframes crosshair-meteor-h-t {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(100cqw);
-  }
-}
-
-@keyframes crosshair-meteor-settle {
+@keyframes crosshair-phoenix-settle {
   from {
     opacity: 1;
   }
   to {
     opacity: 0;
+    visibility: hidden;
   }
 }
 
-/* The sun ignites where the two meteors meet: the site's sun mark
+/* The sun ignites as the two phoenixes land: the site's sun mark
    (same glyph as the favicon) with a warm corona burning behind it,
    breathing slowly once it has settled. */
 .crosshair__sun {
@@ -465,8 +518,8 @@ html.intro-ready .star-bg {
   height: 2.42rem;
   margin: -1.21rem 0 0 -1.21rem;
   animation:
-    crosshair-sun-ignite 700ms cubic-bezier(0.22, 1, 0.36, 1) 900ms both,
-    crosshair-sun-breathe 5200ms ease-in-out 1600ms infinite;
+    crosshair-sun-ignite 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--crosshair-draw) both,
+    crosshair-sun-breathe 5200ms ease-in-out calc(var(--crosshair-draw) + 700ms) infinite;
 }
 
 /* The original orb's radiant halo, burning behind the glyph — the same
@@ -583,8 +636,8 @@ html.intro-ready .star-bg {
   }
 }
 
-/* Once the meteor lands, every dot on the line ignites with the same
-   layered halo as the meteor tip — tight bright core, wide soft bloom —
+/* Once the phoenix lands, every dot on the line ignites with the same
+   layered halo — tight bright core, wide soft bloom —
    then gently sets back down to the resting crosshair color. */
 @keyframes crosshair-flash {
   0% {
@@ -609,21 +662,21 @@ html.intro-ready .star-bg {
    each animation's delay, so the relative timings stay intact. */
 html:not(.intro-ready) .crosshair__line--v,
 html:not(.intro-ready) .crosshair__line--h,
-html:not(.intro-ready) .crosshair::before,
-html:not(.intro-ready) .crosshair::after,
+html:not(.intro-ready) .crosshair__phoenix,
+html:not(.intro-ready) .crosshair__phoenix-wing,
+html:not(.intro-ready) .crosshair__phoenix-tail,
 html:not(.intro-ready) .crosshair__sun {
   animation-play-state: paused;
 }
 
-/* The meteor heads have no hidden first keyframe of their own — keep them
+/* The phoenixes have no hidden first keyframe of their own — keep them
    invisible until the sequence starts. */
-html:not(.intro-ready) .crosshair::before,
-html:not(.intro-ready) .crosshair::after {
+html:not(.intro-ready) .crosshair__phoenix {
   opacity: 0;
 }
 
 /* The copy and nav join the same choreography: blank page first, then the
-   text settles in while the meteors draw the lines. */
+   text settles in while the phoenixes draw the lines. */
 .site-nav,
 .page-shell {
   opacity: 0;

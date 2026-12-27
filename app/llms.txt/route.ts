@@ -16,9 +16,8 @@ import { getSiteUrl } from "../../lib/site";
 
 // /llms.txt (llmstxt.org): a plain-text index for agents. Built from
 // lib/content.js, so every link on the site is listed here too.
-export const dynamic = "force-static";
-
-const item = ({ name, href, description }) => `- [${name}](${href}): ${description}`;
+type Item = { name: string; href: string; description: string };
+const item = ({ name, href, description }: Item) => `- [${name}](${href}): ${description}`;
 
 export function GET() {
   const site = getSiteUrl();

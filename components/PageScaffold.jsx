@@ -1,13 +1,15 @@
 import DecodeIntro from "./DecodeIntro";
+import PageHead from "./PageHead";
 import {
   PAGE_DECODE_DONE_EVENT,
   WATERFALL_DONE_EVENT,
   WATERFALL_LEAD_EVENT,
 } from "../lib/textDecode";
 
-export default function PageScaffold({ children, scrollable = false }) {
+export default function PageScaffold({ page, children, scrollable = false }) {
   return (
     <main className={scrollable ? "page-shell page-shell--scrollable" : "page-shell"}>
+      <PageHead page={page} />
       <section className="intro-grid">
         <div className="intro-spacer" aria-hidden="true" />
         <div className="copy-column">{children}</div>

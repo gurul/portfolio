@@ -1,6 +1,3 @@
-"use client";
-
-import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { whenIntroReady } from "../lib/introReady";
 import {
@@ -207,8 +204,7 @@ function cellColor(brightness, theme) {
   return { red, green, blue, alpha };
 }
 
-export default function GifAsciiPlayer() {
-  const pathname = usePathname();
+export default function GifAsciiPlayer({ pathname }) {
   const showsCheetah = pathname === "/" || pathname === "/about" || pathname === "/projects" || pathname === "/research" || pathname === "/communities";
   const canvasRef = useRef(null);
   const frameRef = useRef(null);

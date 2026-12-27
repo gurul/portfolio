@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useRef } from "react";
 import { whenIntroReady } from "../lib/introReady";
 
@@ -21,7 +19,7 @@ import { whenIntroReady } from "../lib/introReady";
  * MOTION — the draw-in and the ignition flash are still the CSS animations the
  * dotted lines used (`crosshair-draw-*` clip-path + `crosshair-flash`), applied
  * to the canvas itself, so the helix is revealed left-to-right / top-down by
- * the same meteor heads on exactly the same curve. Only the resting texture of
+ * the phoenixes on exactly the same curve. Only the resting texture of
  * the line changed; the choreography is untouched.
  *
  * The GL context is built once in useEffect([]) and every live input — size,
@@ -37,7 +35,7 @@ import { whenIntroReady } from "../lib/introReady";
 
 /* ---------------------------------------------------------------- constants */
 
-/* The rail's own thickness is `--crosshair-rail` in globals.css — it has to be
+/* The rail's own thickness is `--crosshair-rail` in style.css — it has to be
    wide enough to hold the helix diameter plus the cursor swell without
    clipping either. */
 
@@ -73,6 +71,25 @@ const END_FADE_START = 0.72;
  *  is what a rotating helix looks like from the side. Slower than this and the
  *  motion stops registering at a 42px pitch — the rail just reads as static. */
 const SPIN_RATE = 1.05;
+/** The coil holds still while the phoenixes draw it in, then kicks off as the sun
+ *  ignites: up to KICK_SPEED times the idle rate over KICK_RISE_MS, easing back to
+ *  idle over KICK_FALL_MS. The idle turn alone is too slow to read as a start. */
+const KICK_SPEED = 5;
+const KICK_RISE_MS = 350;
+const KICK_FALL_MS = 1800;
+/** When the sun ignites, after the intro starts. Matches --crosshair-draw in
+ *  style.css. */
+const SUN_IGNITE_MS = 1700;
+
+const smooth = (x) => x * x * (3 - 2 * x);
+
+/** Speed, as a multiple of the idle rate, `ms` after the kick-off. */
+function speedAt(ms) {
+  if (ms <= 0) return 0;
+  if (ms < KICK_RISE_MS) return KICK_SPEED * smooth(ms / KICK_RISE_MS);
+  const fall = Math.min(1, (ms - KICK_RISE_MS) / KICK_FALL_MS);
+  return KICK_SPEED + (1 - KICK_SPEED) * smooth(fall);
+}
 /** Travelling radius wobble, 0 leaves the geometry with no time dependence. */
 const PULSE = 0.35;
 /** Wavelength of that wobble in CSS px, measured along the axis. Fixed in px,
@@ -551,7 +568,9 @@ export default function CrosshairHelix({ orientation = "horizontal" }) {
     let hasDrawn = false;
 
     let raf = 0;
-    let spin = 0;
+    let startAt = Infinity;
+    // Seconds of motion so far; spin and the radius wobble both run on it.
+    let clock = 0;
     let lastT = null;
 
     const shouldRun = () =>
@@ -574,7 +593,7 @@ export default function CrosshairHelix({ orientation = "horizontal" }) {
 
       const dt = lastT === null ? 1 / 60 : Math.min((t - lastT) / 1000, 1 / 15);
       lastT = t;
-      spin += SPIN_RATE * dt;
+      clock += dt * speedAt(t - startAt);
 
       syncStatic();
 
@@ -584,8 +603,8 @@ export default function CrosshairHelix({ orientation = "horizontal" }) {
         gl.uniform3f(loc.uColor, color[0], color[1], color[2]);
       }
 
-      gl.uniform1f(loc.uTime, t / 1000);
-      gl.uniform1f(loc.uSpin, spin);
+      gl.uniform1f(loc.uTime, clock);
+      gl.uniform1f(loc.uSpin, clock * SPIN_RATE);
 
       const hover = pointer.seen ? 1 : 0;
       if (hover !== lastHover) {
@@ -614,13 +633,12 @@ export default function CrosshairHelix({ orientation = "horizontal" }) {
     visibilityObserver.observe(canvas);
 
     let disposed = false;
-    if (!introStarted) {
-      whenIntroReady().then(() => {
-        if (disposed) return;
-        introStarted = true;
-        wake();
-      });
-    }
+    whenIntroReady().then(() => {
+      if (disposed) return;
+      introStarted = true;
+      startAt = performance.now() + SUN_IGNITE_MS;
+      wake();
+    });
 
     // iOS drops WebGL contexts under memory pressure and when the tab is
     // backgrounded. preventDefault() asks for the context back; on restore

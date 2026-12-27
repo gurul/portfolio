@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { prepare, layout } from "@chenglou/pretext";
 import { whenIntroReady } from "../lib/introReady";

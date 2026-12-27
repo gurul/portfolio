@@ -1,11 +1,6 @@
-"use client";
-
-import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-export default function RouteMode() {
-  const pathname = usePathname();
-
+export default function RouteMode({ pathname }) {
   useEffect(() => {
     const html = document.documentElement;
     const body = document.body;
