@@ -167,6 +167,7 @@ export const AWARDS = [
   { what: "2nd place, Computer Use Agent Hack", by: "NVIDIA x Accel x H Company x Gradium x AWS", for: "handyman" },
   { what: "Impact Award", by: "Biola University Startup Competition", for: "storeybox" },
   { what: "Best Use of the Agent", by: "Sentient Labs Hackathon", for: "harborline" },
+  { what: "Judge, IA40 Hackathon", by: "Vercel x OpenAI x Madrona", for: "" },
   { what: "H. Watson Scholarship", by: "", for: "" },
 ];
 
