@@ -1,5 +1,5 @@
 import { AWARDS, LINKS, PERSON, RESEARCH } from "@/lib/content";
-import { yearContributions } from "@/lib/github";
+import { totalContributions } from "@/lib/github";
 import s from "./about.module.css";
 
 const Out = ({ href, me, children }: { href: string; me?: boolean; children: React.ReactNode }) => (
@@ -9,7 +9,7 @@ const Out = ({ href, me, children }: { href: string; me?: boolean; children: Rea
 );
 
 export default async function About() {
-  const count = await yearContributions();
+  const count = await totalContributions();
   return (
     <section id="about" className={s.about} aria-labelledby="about-title">
       <div className={s.body}>
@@ -25,7 +25,7 @@ export default async function About() {
           </p>
           <p>
             You can find my code on <Out me href={LINKS.github}>GitHub</Out>
-            {count ? ` (${count.toLocaleString("en-US")} contributions in the last year)` : ""}, my research on <Out me href={LINKS.orcid}>ORCID</Out>, my thoughts on{" "}
+            {count ? ` (${count.toLocaleString("en-US")} total contributions)` : ""}, my research on <Out me href={LINKS.orcid}>ORCID</Out>, my thoughts on{" "}
             <Out me href={LINKS.substack}>Substack</Out>, and my career on <Out me href={LINKS.linkedin}>LinkedIn</Out>.
           </p>
         </div>
