@@ -13,23 +13,27 @@
 .head h2 { font-size: var(--h2); line-height: 1.08; }
 .intro { max-width: 30em; align-self: end; }
 
-/* phone and tablet: the dots stay put, the words scroll beneath them */
+/* phone and tablet: the picture stays put, the words scroll beneath it */
 .stage {
+  --pinned: 0;
   position: sticky;
   top: 0;
   z-index: 1;
   background: var(--paper);
 }
-.dots {
-  --pinned: 0;
-  --pt: 64px;
-  --pr: 16px;
-  --pb: 14px;
-  --pl: 16px;
-  display: block;
-  width: 100%;
-  height: 42svh;
-}
+/* one website per job; the next one wipes up over it, and back down */
+.pics { position: relative; height: 42svh; margin: 72px var(--edge) var(--s3); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.pic { position: absolute; inset: 0; display: grid; grid-template-rows: 44px minmax(0, 1fr); background: var(--paper); clip-path: inset(100% 0 0); transition: clip-path 0.7s cubic-bezier(0.76, 0, 0.18, 1); }
+.pic[data-in="true"] { clip-path: inset(0); }
+.bar { display: flex; justify-content: space-between; align-items: center; padding-inline: 18px; border-bottom: 1px solid var(--line); color: var(--mute); font-size: 15px; text-decoration: none; }
+.bar span:last-child { color: var(--ink); }
+.bar:hover span:last-child { text-decoration: underline; text-underline-offset: 0.2em; }
+.view { position: relative; overflow: hidden; display: grid; place-items: center; color: #fff; }
+.view img { position: absolute; top: 0; left: 0; width: 100%; height: auto; will-change: transform; }
+.view .logo { position: static; width: 46%; }
+.name2 { font-size: clamp(44px, 7vw, 110px); font-weight: 500; letter-spacing: -0.055em; line-height: 1; }
+.roles h3 a { text-decoration: none; }
+.roles h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
 
 .line {
   overflow-x: auto;
@@ -113,20 +117,17 @@
     height: 100svh;
   }
   .stage {
+    --pinned: 1;
     --foot: 92px;
     z-index: 0;
   }
-  .dots {
-    --pinned: 1;
-    --pt: 84px;
-    --pr: 56px;
-    --pb: 64px;
-    --pl: 40px;
+  .pics {
     position: absolute;
     top: 0;
     right: 0;
-    width: 61.8%; /* the dots and the words, in the golden ratio */
-    height: calc(100% - var(--foot));
+    width: calc(61.8% - var(--edge)); /* the site and the words, in the golden ratio */
+    height: calc(100% - var(--foot) - var(--s5) - var(--s4));
+    margin: var(--s5) var(--edge) 0 0;
   }
   .line {
     position: absolute;
@@ -176,8 +177,11 @@
   .role, .what { margin-top: 21px; }
 }
 
-/* without motion, or without scripts: no drawings, just the list, set in two columns */
-@media (prefers-reduced-motion: reduce), (scripting: none) {
+@media (prefers-reduced-motion: reduce) {
+  .pic { transition: none; }
+}
+/* without scripts: no pictures, just the list, set in two columns */
+@media (scripting: none) {
   .track { display: block; height: auto; }
   .stage { display: none; }
   .roles {
@@ -201,7 +205,7 @@
   .role { margin-top: 10px; }
   .what { margin-top: 12px; }
 }
-@media (min-width: 900px) and (prefers-reduced-motion: reduce), (min-width: 900px) and (scripting: none) {
+@media (min-width: 900px) and (scripting: none) {
   .roles li,
   .roles li[data-on="true"] {
     display: grid;

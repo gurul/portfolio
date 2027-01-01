@@ -1,25 +1,20 @@
 import { WORK } from "@/lib/content";
-import type { Build, Shape } from "./shapes/kit";
-import { collision, corpora, field, gate, graph, world } from "./shapes/research";
-import { bench, device, portfolios, thirty, voice } from "./shapes/product";
 
-// One drawing per entry in WORK, same order. `short` is the timeline label.
-const EXTRA: { short: string; draw: Build }[] = [
-  { short: "ATLAS", draw: collision },
-  { short: "Encode AI", draw: gate },
-  { short: "MIT IMES", draw: world },
-  { short: "Quadrant", draw: graph },
-  { short: "MIT Critical Data", draw: corpora },
-  { short: "PwC", draw: portfolios },
-  { short: "Comma Capital", draw: thirty },
-  { short: "AfterQuery", draw: bench },
-  { short: "Era", draw: device },
-  { short: "Era", draw: voice },
+// The timeline's label and the organisation's website, for each entry in WORK, same order. `pic` is a capture of
+// the site in public/media/work; without one the panel shows its name or logo on `colour`.
+const EXTRA: { short: string; site: string; pic?: string; logo?: string; colour?: string }[] = [
+  { short: "ATLAS", site: "atlas.cern", pic: "atlas" },
+  { short: "Encode AI", site: "encodeai.org", colour: "#1b1b1f" },
+  { short: "MIT IMES", site: "imes.mit.edu", pic: "imes" },
+  { short: "Quadrant", site: "quadranttechnologies.com", pic: "quadrant" },
+  { short: "MIT Critical Data", site: "criticaldata.mit.edu", pic: "critical" },
+  { short: "PwC", site: "pwc.com", logo: "pwc", colour: "#ffffff" },
+  { short: "Comma Capital", site: "comma.vc", colour: "#2743ff" },
+  { short: "AfterQuery", site: "afterquery.com", pic: "afterquery" },
+  { short: "Era", site: "era.world", pic: "era2" },
+  { short: "Era", site: "era.world", pic: "era" },
 ];
 
 /** Newest first. */
 export const ROLES = WORK.map((job, i) => ({ ...job, ...EXTRA[i], since: job.when.split(" – ")[0] })).reverse();
 export const LAST = ROLES.length - 1;
-
-/** Index -1 is the plain field before the first job. */
-export const draw = (i: number, box: { w: number; h: number; n: number }): Shape => (i < 0 ? field(box) : ROLES[i].draw(box));

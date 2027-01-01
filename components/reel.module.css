@@ -1,9 +1,0 @@
-.field { position: relative; border-radius: var(--radius); overflow: hidden; }
-.window { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; background: #fff; }
-.window video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.window:focus-visible { outline-offset: -4px; }
-.play { position: absolute; inset: 0; margin: auto; width: 72px; height: 72px; fill: var(--ink); }
-.play path { fill: #fff; }
-
-.window { aspect-ratio: var(--shape); max-height: 84svh; border-radius: inherit; }
-.window::after { content: ""; position: absolute; inset: 0; border: 1px solid #e4e4e7; border-radius: inherit; }

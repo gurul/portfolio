@@ -10,6 +10,3 @@ export const LINES: Record<Slug, string> = {
   slideflow: "rehearse a talk and see where the time went.",
   debrief: "memory that coding agents keep, prune and correct themselves.",
 };
-
-/** Recorded clips, in order: public/media/reels/<slug>-<clip>.mp4 */
-export const BOOTH = ["booth", "questions", "keepsake", "words"];
