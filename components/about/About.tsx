@@ -1,6 +1,5 @@
 import { AWARDS, EDUCATION, LINKS, PERSON, RESEARCH } from "@/lib/content";
 import { yearContributions } from "@/lib/github";
-import Cheetah from "./Cheetah";
 import Sky from "./Sky";
 import s from "./about.module.css";
 
@@ -69,7 +68,6 @@ export default async function About() {
           </div>
         </dl>
       </div>
-      <Cheetah />
       <footer className={s.foot}>
         <p>the sky over the west coast on January 30, 2006, at about 9 pm. every star is where it was.</p>
         <p>

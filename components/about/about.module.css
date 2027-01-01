@@ -10,7 +10,6 @@
 .facts dt { margin-bottom: 16px; font-size: 21px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; }
 .facts dd { padding: 12px 0; border-top: 1px solid rgb(238 245 242 / 0.16); }
 .facts dd span { display: block; font-size: 15px; color: #9db8ae; }
-.cheetah { margin: clamp(56px, 10vh, 112px) auto 0; width: max-content; font: 400 clamp(3.400px, 0.720vw, 10.500px) / 1.150 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #7fa396; user-select: none; }
-.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 24px var(--edge) 32px; font-size: 15px; color: #9db8ae; }
+.foot { margin-top: clamp(56px, 10vh, 112px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 24px var(--edge) 32px; font-size: 15px; color: #9db8ae; }
 .foot a { color: #eef5f2; }
 @media (max-width: 860px) { .facts { grid-template-columns: minmax(0, 1fr); } }
