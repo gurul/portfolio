@@ -8,14 +8,16 @@
 .head {
   display: grid;
   gap: 28px;
+  justify-items: center;
+  text-align: center;
   padding: clamp(80px, 13vh, 136px) var(--edge) clamp(24px, 4vh, 40px);
 }
 .head h2 {
   font-size: clamp(34px, 4vw, 54px);
 }
 .intro {
-  max-width: 30em;
-  align-self: end;
+  max-width: 34em;
+  text-wrap: balance;
 }
 .school {
   margin-top: 0.8em;
@@ -37,16 +39,6 @@
   --pl: 16px;
   width: 100%;
   height: 42svh;
-}
-.caption {
-  display: none;
-  color: var(--mute);
-  font-size: 15px;
-  line-height: 1.3;
-  animation: arrive 0.7s 0.35s both var(--out);
-}
-@keyframes arrive {
-  from { opacity: 0; }
 }
 
 .line {
@@ -93,7 +85,7 @@
 .name { display: block; font-weight: 500; }
 .since { display: block; font-size: 13px; }
 
-.roles { padding: 0 var(--edge) 72px; }
+.roles { padding: 0 var(--edge) 72px; text-align: center; }
 .roles li {
   min-height: 62svh;
   padding-top: 40px;
@@ -114,11 +106,9 @@
   letter-spacing: -0.015em;
 }
 .when { margin-top: 2px; color: var(--mute); }
-.what { max-width: 32em; margin-top: 16px; }
+.what { max-width: 32em; margin: 16px auto 0; text-wrap: balance; }
 
 @media (min-width: 900px) and (min-height: 560px) {
-  .head { grid-template-columns: 1fr minmax(300px, 30%); }
-
   .track {
     display: grid;
     height: calc(100svh + 10 * 38svh);
@@ -137,20 +127,13 @@
   .dots {
     --pinned: 1;
     --pt: 84px;
-    --pr: 56px;
-    --pb: 64px;
+    --pr: 40px;
+    --pb: 8px;
     --pl: 40px;
     position: absolute;
-    top: 0;
-    right: 0;
-    width: 61%;
-    height: calc(100% - var(--foot));
-  }
-  .caption {
-    display: block;
-    position: absolute;
-    right: var(--edge);
-    bottom: calc(var(--foot) + 20px);
+    inset: 0 0 auto;
+    width: 100%;
+    height: 55svh;
   }
   .line {
     position: absolute;
@@ -168,7 +151,8 @@
   .stop {
     width: 100%;
     min-height: 68px;
-    padding: 14px 8px 8px 0;
+    padding: 14px 4px 8px;
+    text-align: center;
     white-space: normal;
   }
   .stop:hover { color: var(--ink); }
@@ -181,9 +165,10 @@
   }
   .roles li {
     position: absolute;
-    top: 21svh;
-    left: var(--edge);
-    width: min(33vw, 560px);
+    top: 59svh;
+    left: 50%;
+    width: min(88vw, 720px);
+    margin-left: calc(min(88vw, 720px) / -2);
     min-height: 0;
     padding: 0;
     opacity: 0;
@@ -197,14 +182,14 @@
     transition: opacity 0.6s 0.16s var(--out), transform 0.9s 0.16s var(--out);
   }
   .roles h3 { font-size: clamp(32px, 3vw, 44px); }
-  .role { margin-top: 20px; }
-  .what { margin-top: 20px; font-size: 18px; }
+  .role { margin-top: 10px; }
+  .what { margin-top: 12px; font-size: 18px; }
 }
 
-/* without motion, or without scripts: no drawings, just the list, set in two columns */
+/* without motion, or without scripts: no drawings, just the list, one after another */
 @media (prefers-reduced-motion: reduce), (scripting: none) {
   .track { display: block; height: auto; }
-  .stage, .about { display: none; }
+  .stage { display: none; }
   .roles {
     position: static;
     height: auto;
@@ -225,14 +210,4 @@
   .roles h3 { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.1; }
   .role { margin-top: 10px; }
   .what { margin-top: 12px; }
-}
-@media (min-width: 900px) and (prefers-reduced-motion: reduce), (min-width: 900px) and (scripting: none) {
-  .roles li,
-  .roles li[data-on="true"] {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto 1fr;
-    column-gap: 48px;
-  }
-  .what { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
 }

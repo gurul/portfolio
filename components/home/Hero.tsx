@@ -1,5 +1,4 @@
 import Orbit from "./Orbit";
-import Ask from "./Ask";
 import s from "./hero.module.css";
 
 export default function Hero() {
@@ -9,7 +8,7 @@ export default function Hero() {
         <h1>
           I&rsquo;m Guru. I build at the intersection of AI, memory, human experience, and the physical world.
         </h1>
-        <Ask />
+        <p>AI Engineer at Era.</p>
       </div>
       <Orbit />
     </section>

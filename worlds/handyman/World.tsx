@@ -36,8 +36,8 @@ export default function World() {
 
       <figure className={s.award}>
         <img
-          src="/apps/handyman/award-1800.webp"
-          srcSet="/apps/handyman/award-900.webp 900w, /apps/handyman/award-1800.webp 1800w"
+          src="/media/handyman/award-1800.webp"
+          srcSet="/media/handyman/award-900.webp 900w, /media/handyman/award-1800.webp 1800w"
           sizes="(max-width: 1320px) 94vw, 1320px"
           width={1800}
           height={1200}

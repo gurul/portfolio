@@ -1,8 +1,7 @@
 .hero { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; padding-top: clamp(84px, 12svh, 124px); overflow: clip; }
-.intro { padding-inline: var(--edge); }
-.intro h1 { max-width: 20.500em; font-size: clamp(31px, 3.700vw, 54px); line-height: 1.080; letter-spacing: -0.038em; }
-.intro p { margin-top: 20px; max-width: 44em; color: var(--mute); }
-.intro p button, .intro p a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.intro { padding-inline: var(--edge); text-align: center; }
+.intro h1 { max-width: 20.500em; margin-inline: auto; text-wrap: balance; font-size: clamp(31px, 3.700vw, 54px); line-height: 1.080; letter-spacing: -0.038em; }
+.intro p { margin-top: 20px; color: var(--mute); }
 .orbitWrap { --w: clamp(132px, min(17vw, 25svh), 230px); --rx: clamp(150px, 41vw, 640px); --ry: clamp(76px, 16svh, 170px); position: relative; display: grid; grid-template-rows: 1fr auto; min-height: calc(var(--w) * 1.25 + var(--ry) + 64px); }
 .orbit { position: relative; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .orbit:active { cursor: grabbing; }

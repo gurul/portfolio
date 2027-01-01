@@ -11,10 +11,7 @@ export const LINES: Record<Slug, string> = {
   debrief: "memory that coding agents keep, prune and correct themselves.",
 };
 
-/** Recorded clips of the real booth site, in public/media/reels/storeybox-<key>.mp4 */
-export const BOOTH = [
-  { key: "booth", label: "the booth" },
-  { key: "questions", label: "four questions" },
-  { key: "keepsake", label: "what you keep" },
-  { key: "words", label: "in their words" },
-];
+/** Recorded clips, in order: public/media/reels/<slug>-<clip>.mp4 */
+export const BOOTH = ["booth", "questions", "keepsake", "words"];
+/** Handyman's own demo recording, cut in four. The shopper's name and location are covered. */
+export const HANDYMAN = ["ask", "point", "cart", "done"];

@@ -110,9 +110,6 @@ export default function Work({ active }: SceneProps) {
       <div ref={track} className={s.track}>
         <div ref={stage} className={s.stage}>
           <canvas ref={canvas} className={s.dots} aria-hidden="true" />
-          <p key={index} className={s.caption} aria-hidden="true">
-            {ROLES[index].caption}
-          </p>
           <nav ref={line} className={s.line} aria-label="jump to a job">
             <ol>
               {ROLES.map((job, i) => (

@@ -1,26 +1,18 @@
-.field { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; overflow: hidden; background: radial-gradient(120% 110% at 88% 6%, var(--light), transparent 62%), radial-gradient(90% 80% at 8% 100%, color-mix(in oklab, var(--base), #000 28%), transparent 70%), var(--base); container-type: size; }
-.window { position: relative; width: min(84cqw, 132cqh); aspect-ratio: 8 / 5; border-radius: clamp(8px, 1.3cqw, 16px); overflow: hidden; background: #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.12), 0 24px 60px rgb(0 0 0 / 0.26); transition: transform 0.6s var(--out); }
-.window video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.reel { --base: #a8623f; --light: #e9b98a; display: grid; gap: 24px; }
-.large { position: relative; inset: auto; height: clamp(440px, 78svh, 840px); border-radius: var(--radius); }
-.large .window { width: min(86cqw, 138cqh); }
-.controls { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px 48px; }
-.chapters { flex: 1; display: flex; gap: clamp(10px, 1.4vw, 20px); }
-.chapters li { flex: 1; }
-.chapters button { width: 100%; min-height: 44px; padding-top: 2px; text-align: left; color: var(--mute); transition: color 0.2s; }
-.chapters button[aria-pressed="true"], .chapters button:hover { color: inherit; }
-.chapters i { display: block; height: 3px; margin-bottom: 12px; border-radius: 2px; background: color-mix(in oklab, currentColor 22%, transparent); overflow: hidden; }
-.chapters i span { display: block; height: 100%; background: currentColor; transform: scaleX(0); transform-origin: 0 0; }
-.side { display: flex; align-items: center; gap: 20px; }
-.side button { min-height: 44px; }
-.side button:first-child:not(.live) { min-width: 3em; text-align: right; }
-.live { padding: 0 20px; border-radius: 22px; background: var(--ink); color: var(--paper); }
+.field { position: relative; border-radius: var(--radius); overflow: hidden; }
+.window { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; background: #fff; }
+.window video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.window:focus-visible { outline-offset: -4px; }
+.play { position: absolute; inset: 0; margin: auto; width: 72px; height: 72px; fill: var(--ink); }
+.play path { fill: #fff; }
+
+/* the site itself, edge to edge */
+.plain .window { aspect-ratio: 8 / 5; max-height: 84svh; border-radius: inherit; }
+.plain .window::after { content: ""; position: absolute; inset: 0; border: 1px solid #e4e4e7; border-radius: inherit; }
+
+/* a window on a soft ground */
+.teal { --base: #17545c; --light: #9ed3cf; display: grid; place-items: center; height: clamp(440px, 78svh, 840px); container-type: size; background: radial-gradient(120% 110% at 88% 6%, var(--light), transparent 62%), radial-gradient(90% 80% at 8% 100%, color-mix(in oklab, var(--base), #000 28%), transparent 70%), var(--base); }
+.teal .window { width: min(86cqw, 138cqh); aspect-ratio: 1512 / 858; border-radius: clamp(8px, 1.3cqw, 16px); box-shadow: 0 2px 6px rgb(0 0 0 / 0.12), 0 24px 60px rgb(0 0 0 / 0.26); }
 @media (max-width: 860px) {
-  .controls { flex-direction: column; }
-  .large { height: auto; aspect-ratio: 5 / 4; }
-  .large .window { width: 91cqw; }
-  .large:has(iframe) { aspect-ratio: auto; height: 78svh; }
-  .large:has(iframe) .window { width: 92cqw; height: 94cqh; aspect-ratio: auto; }
-  .chapters { flex-wrap: wrap; width: 100%; }
-  .chapters li { flex: 1 0 40%; }
+  .teal { height: auto; aspect-ratio: 5 / 4; }
+  .teal .window { width: 91cqw; }
 }
