@@ -125,16 +125,16 @@ function Notes() {
   return (
     <>
       <rect width="160" height="200" fill="#e8553a" />
-      <rect x="46" y="44" width="78" height="100" fill="#f6c9ba" transform="rotate(9 85 94)" />
-      <rect x="42" y="50" width="78" height="100" fill="#fbe5dc" transform="rotate(-6 81 100)" />
-      <g transform="translate(40 52)">
+      <g><rect x="46" y="44" width="78" height="100" fill="#f6c9ba" transform="rotate(9 85 94)" /></g>
+      <g><rect x="42" y="50" width="78" height="100" fill="#fbe5dc" transform="rotate(-6 81 100)" /></g>
+      <g><g transform="translate(40 52)">
         <rect width="80" height="102" fill="#fffdf8" />
         <g stroke="#1a0d09" strokeWidth="4.5" strokeLinecap="round">
           <path d="M12 20h44M12 52h54M12 68h38" />
           <path d="M12 36h50" opacity=".28" />
         </g>
         <path d="M9 37.500l56-3" stroke="#e8553a" strokeWidth="3" strokeLinecap="round" />
-      </g>
+      </g></g>
     </>
   );
 }
