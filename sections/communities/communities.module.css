@@ -7,4 +7,7 @@
 .grid h3 a { text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: #b9b9bd; }
 .grid h3 span { color: var(--mute); font-weight: 400; }
 .grid p { margin-top: 4px; max-width: 37em; }
+.grid article:first-child { grid-column: 1 / -1; }
+.also { margin-top: clamp(40px, 7vh, 72px); max-width: 40em; color: var(--mute); }
+.also a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } .site { aspect-ratio: 4 / 5; } }

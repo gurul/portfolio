@@ -1,87 +1,37 @@
-import { DEG, INK, KEY, SOFT, TAU, along, disc, inside, lengthOf, roundRect, seeded, type Build, type Dot, type Shape } from "./kit";
+import { DEG, INK, KEY, SOFT, TAU, along, disc, inside, lengthOf, roundRect, seeded, type Build, type Dot } from "./kit";
 
 type P = [number, number];
 
-/** PwC: loose trainee records on the left, drawn together into portfolio cards. */
+/** PwC: loose records settling into tidy sets. Every set holds the same thirty
+ *  dots; the further right it sits, the more settled it is. */
 export const portfolios: Build = ({ w, h, n }) => {
-  const W = Math.min(w, h * 1.3);
-  const H = Math.min(h, W * 0.84);
-  const ox = (w - W) / 2;
-  const oy = (h - H) / 2;
-  const q = W * (n > 1600 ? 0.0118 : 0.0165);
+  const [across, down] = n > 1600 ? [10, 6] : [8, 5];
+  const COLS = 5;
+  const ROWS = 6;
+  const GAP = 1.6;
+  const unitsW = across * COLS + (across - 1) * GAP;
+  const unitsH = down * ROWS + (down - 1) * GAP;
+  const p = Math.min(w / unitsW, h / unitsH);
+  const x0 = (w - unitsW * p) / 2 + p / 2;
+  const y0 = (h - unitsH * p) / 2 + p / 2;
+  const rand = seeded(23);
   const ink: Dot[] = [];
   const key: Dot[] = [];
-  const cw = W * 0.38;
-  const ch = H * 0.78;
-  const fan = W * 0.082;
-  const cards = [0, 1, 2].map((i) => ({ x: ox + W - cw - (2 - i) * fan, y: oy + H - ch - i * fan * 0.72 }));
-  const outline = (i: number) => roundRect(cards[i].x, cards[i].y, cw, ch, W * 0.03);
-
-  for (let i = 0; i < 3; i++) {
-    const path = outline(i);
-    const hidden = cards.slice(0, i).map((_, k) => roundRect(cards[k].x - q, cards[k].y - q, cw + q * 2, ch + q * 2, W * 0.035));
-    for (const [x, y] of along(path, Math.round(lengthOf(path, true) / q), true))
-      if (!hidden.some((poly) => inside(poly, x, y))) ink.push({ x, y, r: q * 0.3, s: i * 0.28 });
-  }
-
-  // the front card: a person, a name, a few lines, three pieces of work
-  const c = cards[0];
-  const pad = cw * 0.12;
-  const px = c.x + pad + cw * 0.15;
-  const py = c.y + pad + cw * 0.1;
-  for (const [x, y] of disc(px, py, 2, q * 0.95)) ink.push({ x, y, r: q * 0.4, s: INK });
-  for (let k = 0; k < 4; k++) {
-    const rad = cw * 0.15 - k * q * 0.95;
-    if (rad < q) break;
-    const count = Math.max(3, Math.round((rad * Math.PI) / (q * 0.98)));
-    for (let i = 0; i <= count; i++) {
-      const a = Math.PI + (i / count) * Math.PI;
-      ink.push({ x: px + Math.cos(a) * rad, y: py + cw * 0.28 + Math.sin(a) * rad, r: q * 0.4, s: INK });
+  // fold strays back inside, so none pile up along an edge
+  const keep = (v: number, max: number) => max - p - Math.abs(max - p - Math.abs(v - p * 0.5)) + p * 0.5;
+  for (let a = 0; a < across; a++)
+    for (let b = 0; b < down; b++) {
+      const marked = a === across - 2 && b === Math.floor(down / 2);
+      const loose = Math.max(0, 1 - a / (across - 3)) ** 1.5;
+      for (let j = 0; j < ROWS; j++)
+        for (let i = 0; i < COLS; i++) {
+          const turn = rand() * TAU;
+          const far = Math.sqrt(rand()) * loose * 7 * p;
+          const x = x0 + (a * (COLS + GAP) + i) * p + Math.cos(turn) * far;
+          const y = y0 + (b * (ROWS + GAP) + j) * p + Math.sin(turn) * far;
+          (marked ? key : ink).push({ x: keep(x, w), y: keep(y, h), r: p * (0.34 - loose * 0.1), s: INK });
+        }
     }
-  }
-  const nameX = c.x + pad + cw * 0.37;
-  const nameW = c.x + cw - pad - nameX;
-  for (let i = 0; i < KEY; i++) {
-    const row = i < 15 ? 0 : 1;
-    key.push({ x: nameX + ((i % 15) / 14) * nameW, y: py + cw * 0.06 + row * q * 1.5, r: Math.min(q * 0.5, nameW / 32), s: INK });
-  }
-  const textY = c.y + ch * 0.44;
-  const lineGap = ch * 0.058;
-  [1, 0.94, 0.62].forEach((len, l) => {
-    const span = (cw - pad * 2) * len;
-    const count = Math.round(span / q);
-    for (let i = 0; i < count; i++) ink.push({ x: c.x + pad + i * q, y: textY + l * lineGap, r: q * 0.3, s: SOFT });
-  });
-  const gap = cw * 0.06;
-  const tile = (cw - pad * 2 - gap * 2) / 3;
-  const cells = Math.max(3, Math.floor(tile / (q * 1.05)));
-  for (let t = 0; t < 3; t++)
-    for (let j = 0; j < cells; j++)
-      for (let i = 0; i < cells; i++) {
-        const tx = c.x + pad + t * (tile + gap) + (i / (cells - 1)) * tile;
-        const ty = c.y + ch - pad - tile + (j / (cells - 1)) * tile;
-        ink.push({ x: tx, y: ty, r: q * 0.36, s: [0, 0.35, 0.6][t] });
-      }
-
-  // records: same handful of fields each, nothing joining them up yet
-  const rows = 11;
-  const rand = seeded(23);
-  for (let j = 0; j < rows; j++) {
-    const y = oy + H * (0.03 + (j / (rows - 1)) * 0.94);
-    for (let k = 0; k < 4; k++) ink.push({ x: ox + (k % 2) * q, y: y + (k < 2 ? -0.5 : 0.5) * q, r: q * 0.38, s: INK });
-    const count = 9 + Math.floor(rand() * 6);
-    for (let i = 0; i < count; i++) ink.push({ x: ox + q * (3 + i), y, r: q * 0.3, s: INK });
-    const sx = ox + q * (4 + count);
-    const ex = c.x - q * 1.4;
-    const ey = c.y + ch * (0.07 + (j / (rows - 1)) * 0.86);
-    const path: P[] = Array.from({ length: 25 }, (_, i) => {
-      const t = i / 24;
-      const e = t * t * (3 - 2 * t);
-      return [sx + (ex - sx) * t, y + (ey - y) * e];
-    });
-    const m = Math.round(lengthOf(path) / (q * 1.35));
-    for (const [x, yy] of along(path, m)) ink.push({ x, y: yy, r: q * 0.2, s: SOFT });
-  }
   return { ink, key };
 };
 
@@ -227,10 +177,8 @@ export const device: Build = ({ w, h, n }) => {
   return { ink, key };
 };
 
-export type Voice = Shape & { live: { pitch: number; rest: number } };
-
-/** Era, now: a voice note. The thirty are its playhead. */
-export const voice = ({ w, h, n }: { w: number; h: number; n: number }): Voice => {
+/** Era, now: a voice. The thirty run through the middle of it, sound and silence alike. */
+export const voice: Build = ({ w, h, n }) => {
   const cols = n > 1600 ? 73 : 53;
   const p = w / cols;
   const tall = Math.min(45, Math.floor((h * 0.84) / p));
@@ -242,10 +190,8 @@ export const voice = ({ w, h, n }: { w: number; h: number; n: number }): Voice =
     const t = (c + 0.5) / cols;
     const loud = say.reduce((m, [at, spread, amp]) => Math.max(m, amp * Math.exp(-(((t - at) / spread) ** 2) / 2)), 0.03);
     const count = Math.max(0, Math.round((loud * (0.62 + 0.38 * rand()) * tall - 1) / 2));
-    for (let k = -count; k <= count; k++) ink.push({ x: (c + 0.5) * p, y: h / 2 + k * p, r: p * 0.35, s: INK });
+    for (let k = -count; k <= count; k++) if (k) ink.push({ x: (c + 0.5) * p, y: h / 2 + k * p, r: p * 0.35, s: INK });
   }
-  const reach = Math.min(h * 0.84, p * 46) / 2;
-  const key = Array.from({ length: KEY }, (_, i) => ({ x: w * 0.5, y: h / 2 + ((i / (KEY - 1)) * 2 - 1) * reach, r: Math.min(p * 0.35, reach / 34), s: INK }));
-  return { ink, key, live: { pitch: p, rest: 0.5 } };
+  const key = Array.from({ length: KEY }, (_, i) => ({ x: p * 0.5 + (i / (KEY - 1)) * (w - p), y: h / 2, r: p * 0.42, s: INK }));
+  return { ink, key };
 };
-

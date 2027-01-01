@@ -1,0 +1,32 @@
+/* Each drawn card answers a hover with one quick, springy move of its own. */
+:root { --spring: linear(0, 0.18 7%, 0.72 20%, 1.05 31%, 1.12 38%, 1.04 52%, 0.985 66%, 1); }
+.emblem :is(g, path, rect, circle, polyline) { transition: translate 0.5s var(--spring), rotate 0.5s var(--spring), scale 0.5s var(--spring); transform-box: view-box; }
+.emblem-eyes rect, .emblem-hwlog g > rect, .emblem-slideflow rect { transform-box: fill-box; transform-origin: center; }
+a:is(:hover, :focus-visible) {
+  .emblem-storeybox > g { translate: 0 -12px; rotate: -5deg; transform-origin: 80px 100px; }
+  .emblem-eyes rect { scale: 1.06 0.5; }
+  .emblem-handyman > g { translate: -2px -12px; }
+  .emblem-handyman > rect:last-child { translate: 0 -12px; }
+  .emblem-heylily > g { rotate: 60deg; transform-origin: 80px 102px; }
+  .emblem-harborline > g { rotate: 90deg; transform-origin: 80px 100px; }
+  .emblem-slideflow rect:not(:first-child) { scale: 1 1.22; }
+  .emblem-slideflow rect:nth-child(3) { scale: 1.06 1.5; }
+  .emblem-debrief > rect:nth-child(2) { rotate: 9deg; translate: 9px -5px; transform-origin: 85px 94px; }
+  .emblem-debrief > rect:nth-child(3) { rotate: -9deg; translate: -9px 2px; transform-origin: 81px 100px; }
+  .emblem-debrief > g { translate: 0 -7px; }
+  .emblem-pika > g { translate: 9px -34px; }
+  .emblem-gencad > g { translate: 0 -13px; }
+  .emblem-gencad > ellipse { translate: 0 -13px; }
+  .emblem-knob > path:last-child { rotate: 110deg; transform-origin: 80px 100px; }
+  .emblem-knob > circle:nth-child(5) { scale: 1.3; transform-origin: 80px 100px; }
+  .emblem-hwlog g > rect:last-child { scale: 1.14 1.25; transform-origin: 0 50%; }
+  .emblem-cameraboi > circle:nth-child(7), .emblem-cameraboi > circle:nth-child(8) { translate: 9px 7px; }
+  .emblem-cameraboi > circle:nth-child(6) { scale: 1.14; transform-origin: 80px 92px; }
+  .emblem-leap > g { rotate: 9deg; transform-origin: 78px 170px; }
+  .emblem-so101 > g:nth-of-type(1), .emblem-so101 > g:nth-of-type(2) { rotate: 6deg; transform-origin: 62px 150px; }
+  .emblem-so101 > rect:last-child { translate: 0 -5px; }
+}
+/* the thumbnail itself: quick off the mark, soft to land */
+.tile { display: block; overflow: hidden; border-radius: var(--radius); transition: transform 0.45s var(--spring); }
+a:hover > .tile { transform: translateY(-8px) scale(1.015); }
+a:active > .tile { transform: scale(0.965); transition-duration: 0.12s; }

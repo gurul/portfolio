@@ -276,10 +276,10 @@ const DRAW: Record<Slug | BenchSlug, () => React.JSX.Element> = {
   so101: Arm, pika: Car, gencad: Bracket, knob: Dial, hwlog: Log, cameraboi: Lens, leap: Landmarks,
 };
 
-export default function Emblem({ slug }: { slug: Slug | BenchSlug }) {
+export default function Emblem({ slug, fit = false }: { slug: Slug | BenchSlug; /** show the whole card instead of filling the box */ fit?: boolean }) {
   const Draw = DRAW[slug];
   return (
-    <svg viewBox="0 0 160 200" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <svg className={`emblem emblem-${slug}`} viewBox="0 0 160 200" width="100%" height="100%" preserveAspectRatio={fit ? "xMidYMid meet" : "xMidYMid slice"} aria-hidden="true" focusable="false">
       <Draw />
     </svg>
   );

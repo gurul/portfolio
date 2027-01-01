@@ -2,17 +2,17 @@
 import { useEffect, useRef, useState } from "react";
 import s from "./livesite.module.css";
 
-type Props = { src: string; title: string; active: boolean; address?: string; /** layout width the site is rendered at on large frames */ width?: number };
+type Props = { src: string; title: string; active: boolean; address?: string; /** layout width the site is rendered at on large frames */ width?: number; /** start ready to use, when the visitor has just asked for it */ open?: boolean };
 
 /**
  * The real product, running. It renders at a true desktop (or phone) width and
  * is scaled to fit. It takes the pointer only after a click, so the page can
  * still be scrolled past it.
  */
-export default function LiveSite({ src, title, active, address, width = 1360 }: Props) {
+export default function LiveSite({ src, title, active, address, width = 1360, open = false }: Props) {
   const view = useRef<HTMLDivElement>(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
-  const [using, setUsing] = useState(false);
+  const [using, setUsing] = useState(open);
   const [ready, setReady] = useState(false);
   useEffect(() => {
     const el = view.current;

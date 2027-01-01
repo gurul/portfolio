@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { EDUCATION } from "@/lib/content";
 import { clamp, useFrame, useReducedMotion } from "@/lib/hooks";
 import type { SceneProps } from "@/lib/types";
@@ -15,7 +15,7 @@ export default function Work({ active }: SceneProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const list = useRef<HTMLOListElement>(null);
   const line = useRef<HTMLElement>(null);
-  const fill = useRef<HTMLSpanElement>(null);
+  const fill = useRef<HTMLLIElement>(null);
   const field = useRef<Field | null>(null);
   const shown = useRef(-1);
   const pinned = useRef(false);
@@ -35,15 +35,11 @@ export default function Work({ active }: SceneProps) {
       const x = pad("pl");
       const y = pad("pt");
       f.layout(w, h, { x, y, w: w - x - pad("pr"), h: h - y - pad("pb") });
-      if (reduced) {
-        f.show(LAST, 1, true);
-        f.step(0.016);
-      }
     };
     const ro = new ResizeObserver(size);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [reduced]);
+  }, []);
 
   /** Where the reader is: whole part is the role, fraction is how far through it. */
   const locate = useCallback(() => {
@@ -60,6 +56,7 @@ export default function Work({ active }: SceneProps) {
   }, []);
 
   useFrame((now, dt) => {
+    if (!track.current || !stage.current || !fill.current) return; // leaving the page
     const { top, at } = locate();
     let to = Math.min(LAST, Math.floor(at));
     if (jump.current) {
@@ -72,7 +69,10 @@ export default function Work({ active }: SceneProps) {
       shown.current = drawn;
     }
     if (to !== index) setIndex(to);
-    if (fill.current) fill.current.style.transform = `scaleX(${at / ROLES.length})`;
+    // stops differ in width on a phone, so measure the line to where the current one sits
+    const bar = fill.current!;
+    const stop = bar.parentElement!.children[to] as HTMLElement;
+    bar.style.transform = `scaleX(${(stop.offsetLeft + stop.offsetWidth * clamp(at - to)) / bar.offsetWidth})`;
     field.current?.step(dt);
   }, active && !reduced);
 
@@ -95,18 +95,12 @@ export default function Work({ active }: SceneProps) {
     window.scrollBy({ top: by, behavior: held ? "instant" : "smooth" });
   };
 
-  const lean = (e: PointerEvent) => {
-    const r = canvas.current!.getBoundingClientRect();
-    field.current?.point(e.clientX - r.left, e.clientY - r.top);
-  };
-  const rest = () => field.current?.release();
-
   return (
     <section id="work" className={s.work} aria-labelledby="work-title">
       <header className={s.head}>
         <h2 id="work-title">from research to product</h2>
         <div className={s.intro}>
-          <p>my work experience, from foundational research to product building and engineering. the same dots redraw themselves for each job. they are drawings, not data.</p>
+          <p>my work experience, from foundational research to product building and engineering.<span className={s.about}> the same dots redraw themselves for each job. they are drawings, not data.</span></p>
           <p className={s.school}>
             {EDUCATION.school}, {EDUCATION.degree}, {EDUCATION.when}
           </p>
@@ -115,13 +109,12 @@ export default function Work({ active }: SceneProps) {
 
       <div ref={track} className={s.track}>
         <div ref={stage} className={s.stage}>
-          <canvas ref={canvas} className={s.dots} aria-hidden="true" onPointerMove={lean} onPointerDown={lean} onPointerLeave={rest} onPointerCancel={rest} />
+          <canvas ref={canvas} className={s.dots} aria-hidden="true" />
           <p key={index} className={s.caption} aria-hidden="true">
             {ROLES[index].caption}
           </p>
           <nav ref={line} className={s.line} aria-label="jump to a job">
             <ol>
-              <span ref={fill} className={s.fill} />
               {ROLES.map((job, i) => (
                 <li key={job.org + job.when}>
                   <button type="button" onClick={() => go(i)} aria-current={i === index ? "step" : undefined} className={s.stop} data-past={i < index}>
@@ -130,6 +123,7 @@ export default function Work({ active }: SceneProps) {
                   </button>
                 </li>
               ))}
+              <li ref={fill} className={s.fill} aria-hidden="true" />
             </ol>
           </nav>
         </div>

@@ -31,15 +31,25 @@ function Panel({ c }: { c: Community }) {
   );
 }
 
+const by = (slug: Community["slug"]) => COMMUNITIES.find((c) => c.slug === slug)!;
+
 export default function Communities(_: SceneProps) {
+  const shapers = by("globalshapers");
   return (
     <section id="communities" className={s.communities} aria-labelledby="communities-title">
       <h2 id="communities-title">communities I helped start and grow</h2>
       <div className={s.grid}>
-        {COMMUNITIES.map((c) => (
-          <Panel key={c.slug} c={c} />
+        {(["cseed", "shapers", "aic"] as const).map((slug) => (
+          <Panel key={slug} c={by(slug)} />
         ))}
       </div>
+      <p className={s.also}>
+        also {shapers.role} with{" "}
+        <a href={shapers.href} target="_blank" rel="noreferrer">
+          {shapers.name}
+        </a>
+        , the World Economic Forum&rsquo;s youth network that Shapers AI grew out of.
+      </p>
     </section>
   );
 }

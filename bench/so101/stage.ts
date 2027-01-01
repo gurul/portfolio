@@ -9,9 +9,9 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 import { CUBE, MAT } from "./kinematics";
 import { CORE_ASPECT } from "./frame";
 
-const VIEW_HEIGHT = 0.46; // metres of scene the frame shows at the arm's depth
+const VIEW_HEIGHT = 0.52; // metres of scene the frame shows at the arm's depth
 const FOV = 20;
-const LOOK_AT = new Vector3(0.145, 0, 0.175);
+const LOOK_AT = new Vector3(0.145, 0, 0.15);
 const FROM = new Vector3(0.42, -1, 0.5).normalize();
 
 export function createStage(canvas: HTMLCanvasElement) {

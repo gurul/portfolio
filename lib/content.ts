@@ -2,8 +2,8 @@
 // that appears anywhere must come from here (or from the project's own public
 // page or README). Nothing is invented. Change a fact here first.
 
-export type Slug = "storeybox" | "eve" | "handyman" | "heylily" | "harborline" | "slideflow" | "debrief";
-export type BenchSlug = "so101" | "pika" | "gencad" | "knob" | "hwlog" | "cameraboi" | "leap";
+export type Slug = "storeybox" | "eve" | "handyman" | "heylily" | "harborline" | "slideflow" | "debrief" | "cameraboi";
+export type BenchSlug = "so101" | "pika" | "gencad" | "knob" | "hwlog" | "leap";
 
 export const PERSON = {
   name: "Gurucharan Lingamallu",
@@ -85,7 +85,7 @@ export const PROJECTS: Project[] = [
     href: "https://heylily.vercel.app",
     hrefLabel: "heylily.vercel.app",
     repo: "https://github.com/gurul/lilyServes",
-    ground: "#fbfbf6",
+    ground: "#3c5a47",
     ink: "#2f4a3a",
   },
   {
@@ -98,7 +98,7 @@ export const PROJECTS: Project[] = [
     href: "https://github.com/gurul/harborline",
     hrefLabel: "github.com/gurul/harborline",
     repo: "https://github.com/gurul/harborline",
-    ground: "#141414",
+    ground: "#1a1a1a",
     ink: "#ffffff",
   },
   {
@@ -123,6 +123,17 @@ export const PROJECTS: Project[] = [
     ground: "#e8553a",
     ink: "#1a0d09",
   },
+  {
+    slug: "cameraboi",
+    name: "cameraboi",
+    kind: "any camera as a tool call",
+    blurb: "lets a coding agent take a photo or a clip through any camera on your Mac, and then actually look at it.",
+    href: "https://github.com/gurul/cameraboi",
+    hrefLabel: "github.com/gurul/cameraboi",
+    repo: "https://github.com/gurul/cameraboi",
+    ground: "#a9cdee",
+    ink: "#242c34",
+  },
 ];
 
 export type BenchItem = { slug: BenchSlug; name: string; kind: string; blurb: string; href: string };
@@ -133,7 +144,6 @@ export const BENCH: BenchItem[] = [
   { slug: "gencad", name: "gencad", kind: "parametric CAD from a prompt", blurb: "headless FreeCAD wired to a coding agent, so it can see what it modeled and fix it.", href: "https://github.com/gurul/gencad" },
   { slug: "knob", name: "spotKnob", kind: "a dial for Spotify", blurb: "turn for volume, press to pause, swipe to skip. album art on a round 2.1 inch screen.", href: "https://github.com/gurul/spotify-knob" },
   { slug: "hwlog", name: "hwlog", kind: "serial logging for firmware", blurb: "records every boot, catches the crash, and decodes the backtrace to the line that caused it.", href: "https://github.com/gurul/hardware-logging" },
-  { slug: "cameraboi", name: "cameraboi", kind: "any camera as a tool call", blurb: "lets a coding agent look through a USB camera at the thing on the desk.", href: "https://github.com/gurul/cameraboi" },
   { slug: "leap", name: "leap", kind: "hand gestures for the Mac", blurb: "thumbs-up opens the mic, a peace sign pastes, and two hands frame a screenshot.", href: "https://github.com/gurul/Leap" },
 ];
 

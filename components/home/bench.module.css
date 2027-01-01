@@ -6,17 +6,14 @@
 .bench header { max-width: 34em; margin-bottom: clamp(40px, 7vh, 80px); }
 .bench h2 { font-size: clamp(34px, 4vw, 54px); }
 .bench header p { margin-top: 16px; font-size: 19px; color: #cfe3db; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(64px, 11vh, 120px) clamp(20px, 3vw, 48px); }
-.thing, .wide { min-width: 0; scroll-margin-top: 88px; }
-.wide { grid-column: 1 / -1; }
-.box { position: relative; height: 520px; }
-.wide .box { height: clamp(500px, 74svh, 700px); }
-.grid h3 { margin-top: 16px; font-size: 21px; line-height: 1.3; letter-spacing: -0.02em; }
-.grid h3 span { font-weight: 400; color: #b9d6cb; }
-.grid h3 a { text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: rgb(255 255 255 / 0.45); }
-.grid h3 a:hover { text-decoration-color: currentColor; }
-.grid p { margin-top: 4px; max-width: 36em; }
-.bench .more { align-self: center; max-width: 17em; font-size: clamp(22px, 2.300vw, 30px); line-height: 1.3; letter-spacing: -0.02em; }
-.more a { text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.wide { scroll-margin-top: 88px; }
+.box { position: relative; height: clamp(440px, 70svh, 680px); }
+.wide h3 { margin-top: 16px; font-size: 21px; line-height: 1.3; letter-spacing: -0.02em; }
+.wide h3 span { font-weight: 400; color: #b9d6cb; }
+.wide h3 a { text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: rgb(255 255 255 / 0.45); }
+.wide p { margin-top: 4px; max-width: 36em; }
+.grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px clamp(12px, 1.5vw, 20px); margin-top: clamp(64px, 11vh, 120px); }
+.grid li { scroll-margin-top: 88px; }
 .bench :focus-visible { outline-color: #fff; }
-@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } .box { height: 440px; } .wide .box { height: 480px; } }
+@media (max-width: 1000px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .box { height: 420px; } }

@@ -13,7 +13,7 @@ import { shade, sky } from "./occlusion.mjs";
 const MODEL = process.argv[2];
 if (!MODEL) throw new Error("usage: node build.mjs <model folder>");
 const OUT = join(dirname(fileURLToPath(import.meta.url)), "../../public/media/so101/arm.bin");
-const MAX_ERROR = 0.00003; // metres: well under a tenth of a screen pixel at the largest size shown
+const MAX_ERROR = 0.00012; // metres: under a quarter of a screen pixel at the largest size shown
 const CREASE = Math.cos((32 * Math.PI) / 180);
 
 await Promise.all([MeshoptSimplifier.ready, MeshoptEncoder.ready]);

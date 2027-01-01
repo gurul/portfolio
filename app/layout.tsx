@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Nav from "@/components/Nav";
 import { DESCRIPTION, LINKS, PERSON, SITE_URL } from "@/lib/content";
 import "./globals.css";
+import "./emblems.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

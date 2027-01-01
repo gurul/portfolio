@@ -10,11 +10,7 @@
   },
   "dependencies": {
     "@fontsource-variable/host-grotesk": "^6.0.1",
-    "@fontsource-variable/montserrat": "^6.0.2",
-    "@fontsource-variable/playfair-display": "^6.0.2",
-    "@fontsource-variable/plus-jakarta-sans": "^6.0.2",
     "@fontsource/poppins": "^6.0.0",
-    "motion": "^15.1.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

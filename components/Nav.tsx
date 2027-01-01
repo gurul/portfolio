@@ -18,11 +18,23 @@ export default function Nav() {
   const dialog = useRef<HTMLDialogElement>(null);
   const path = usePathname();
   useEffect(() => dialog.current?.close(), [path]);
+  const bar = useRef<HTMLElement>(null);
+  // Out of the way while reading down, back the moment you scroll up.
+  useEffect(() => {
+    let last = scrollY;
+    const on = () => {
+      if (Math.abs(scrollY - last) < 6) return;
+      bar.current?.toggleAttribute("data-away", scrollY > last && scrollY > 160);
+      last = scrollY;
+    };
+    addEventListener("scroll", on, { passive: true });
+    return () => removeEventListener("scroll", on);
+  }, []);
   const close = () => dialog.current?.close();
 
   return (
     <>
-      <header className={s.nav}>
+      <header ref={bar} className={s.nav}>
         <Link href="/" className={s.home} aria-label="guru, home">
           guru
         </Link>

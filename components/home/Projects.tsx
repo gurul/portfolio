@@ -1,4 +1,6 @@
+import Tile from "@/components/Tile";
 import { PROJECTS } from "@/lib/content";
+import { LINES } from "@/lib/reels";
 import Stage from "./Stage";
 import s from "./projects.module.css";
 
@@ -9,13 +11,15 @@ export default function Projects() {
         projects
       </h2>
       {PROJECTS.slice(0, 3).map((p) => (
-        <Stage key={p.slug} project={p} lead />
+        <Stage key={p.slug} project={p} />
       ))}
-      <div className={s.pairs}>
+      <ul className={s.more}>
         {PROJECTS.slice(3).map((p) => (
-          <Stage key={p.slug} project={p} />
+          <li key={p.slug} id={p.slug}>
+            <Tile slug={p.slug} name={p.name} line={LINES[p.slug]} href={`/${p.slug}`} />
+          </li>
         ))}
-      </div>
+      </ul>
     </section>
   );
 }
