@@ -21,7 +21,7 @@ export default async function About() {
           <p>I love reading, writing, designing, dancing, working out, playing sports, making music and spending quality time with loved ones.</p>
           <p>
             I&rsquo;m heavily inspired by <Out href="https://en.wikipedia.org/wiki/Leonardo_da_Vinci">Leonardo da Vinci</Out>, the original Renaissance man. I want to live the
-            same way: endlessly curious, learning and making across every discipline I can reach.
+            same way: learning and making across every discipline I can reach.
           </p>
           <p>
             You can find my code on <Out me href={LINKS.github}>GitHub</Out>
