@@ -82,8 +82,14 @@ export default function Work({ active }: SceneProps) {
         <div ref={stage} className={s.stage}>
           <div className={s.pics}>
             {ROLES.map((job, i) => (
-              <a key={job.org + job.when} className={s.pic} data-in={i <= index} data-on={i === index} inert={i !== index} style={{ background: job.colour }} href={`https://${job.site}`} target="_blank" rel="noreferrer" aria-label={`open ${job.site}`}>
-                {job.pic ? <img src={`/media/work/${job.pic}.webp`} width={1920} height={1440} alt="" loading="lazy" /> : job.logo ? <img className={s.logo} src={`/media/work/${job.logo}.svg`} alt="" loading="lazy" /> : <span className={s.name2}>{job.short}</span>}
+              <a key={job.org + job.when} className={s.pic} data-in={i <= index} data-on={i === index} inert={i !== index} href={`https://${job.site}`} target="_blank" rel="noreferrer" aria-label={`open ${job.site}`}>
+                <span className={s.bar}>
+                  <span>{job.site}</span>
+                  <span>open</span>
+                </span>
+                <span className={s.view} style={{ background: job.colour }}>
+                  {job.pic ? <img src={`/media/work/${job.pic}.webp`} width={1920} height={1440} alt="" loading="lazy" /> : job.logo ? <img className={s.logo} src={`/media/work/${job.logo}.svg`} alt="" loading="lazy" /> : <span className={s.name2}>{job.short}</span>}
+                </span>
               </a>
             ))}
           </div>
