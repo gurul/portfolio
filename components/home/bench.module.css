@@ -1,20 +1,26 @@
-/* A cutting mat: fine grid, heavier line every five squares. */
-.bench { overflow-x: clip; --fine: rgb(255 255 255 / 0.055); --bold: rgb(255 255 255 / 0.12); color: #f2f7f4; background-color: #0d5c4f;
-  background-image: linear-gradient(var(--bold) 1px, transparent 1px), linear-gradient(90deg, var(--bold) 1px, transparent 1px), linear-gradient(var(--fine) 1px, transparent 1px), linear-gradient(90deg, var(--fine) 1px, transparent 1px);
-  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-position: center top;
-  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; gap: var(--s5);
-  min-height: 100svh; padding: var(--s6) var(--edge); }
+/* One scene: cards lying on the bench in the arm's own perspective, and the arm drawn over them. */
+.bench { --top: #eeebe5; position: relative; overflow: clip; background: var(--top); color: #140700; }
+.bench header { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: flex-start; gap: var(--s2) var(--s5); padding: var(--s6) var(--edge) 0; pointer-events: none; }
 .bench h2 { font-size: var(--h2); line-height: 1.08; }
-.bench header p { margin-top: 21px; max-width: 27em; font-size: 19px; line-height: 1.4; color: #cfe3db; }
-.arm { grid-area: 1 / 2 / 3 / 3; display: flex; flex-direction: column; }
-.box { position: relative; flex: 1; min-height: 420px; }
-.arm h3 { margin-top: var(--s2); text-align: center; font-size: 19px; line-height: 1.35; letter-spacing: -0.015em; }
-.arm h3 span { font-weight: 400; color: #b9d6cb; }
-.arm h3 a { text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: rgb(255 255 255 / 0.45); }
-.grid { align-self: end; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
-.grid li { scroll-margin-top: 88px; }
-.grid :global(.tile) { aspect-ratio: 1; margin-bottom: var(--s1); }
-.grid h3 { font-size: 19px; }
-.bench :focus-visible { outline-color: #fff; }
-@media (max-width: 960px) { .bench { display: flex; flex-direction: column; min-height: 0; } .box { flex: none; height: 400px; min-height: 0; } .grid { align-self: auto; } }
-@media (max-width: 600px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .box { height: 430px; } }
+.bench header p { max-width: 30em; font-size: 19px; line-height: 1.4; letter-spacing: -0.01em; }
+.bench h2 + p { margin-top: var(--s2); color: #5d5751; }
+.bench header .told { flex: 0 0 25em; animation: told 0.45s var(--out); }
+.told strong { font-weight: 600; }
+.told em { display: block; margin-top: 5px; color: #5d5751; font-style: normal; }
+@keyframes told { from { opacity: 0; transform: translateY(0.5em); } }
+.box { position: relative; height: clamp(600px, 100svh, 1000px); }
+.box canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s; pointer-events: none; }
+.box canvas[data-ready="true"] { opacity: 1; }
+
+.floor { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); padding: 200px var(--edge) 0; }
+.floor[data-placed="true"] { position: absolute; top: 0; left: 0; display: block; width: 0; height: 0; padding: 0; transform-origin: 0 0; transform-style: preserve-3d; }
+.floor[data-placed="true"] li { --lift: 0; position: absolute; transform-style: preserve-3d; scroll-margin-top: 50svh; }
+.floor a { display: block; transform-style: preserve-3d; text-decoration: none; }
+/* the shade a raised card leaves behind */
+.floor li:not(.arm)::before { content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: 4 / 5; border-radius: 14px; background: #1a0d04; opacity: calc(0.1 + var(--lift) * 0.28); filter: blur(calc(3px + var(--lift) * 9px)); transform: translate(calc(2px + var(--lift) * 20px), 3px); }
+.card { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; transform-origin: 50% 100%; transform: translateZ(1px) rotateX(calc(var(--lift) * -38deg)); }
+/* drawn tall, like road markings, so the names read true from where you stand */
+.name { display: block; margin-top: 9px; font-size: 26px; font-weight: 500; line-height: 1.2; letter-spacing: -0.035em; white-space: nowrap; transform-origin: 0 0; transform: translateZ(1px) scaleY(1.42); }
+.floor a:hover .name, .floor a:focus-visible .name, .arm a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
+.bench :focus-visible { outline-color: #140700; }
+@media (max-width: 860px) { .bench header { flex-direction: column; } .bench header .told { flex: none; } .told em { display: none; } .box { height: clamp(640px, 88svh, 780px); } }
