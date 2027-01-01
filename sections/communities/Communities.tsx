@@ -32,7 +32,7 @@ function Panel({ c }: { c: Community }) {
             </div>
           </div>
         ) : (
-          <LiveSite src={c.href} title={c.name} active={isNear} />
+          <LiveSite src={c.href} title={c.name} />
         )}
       </div>
       <h3>
