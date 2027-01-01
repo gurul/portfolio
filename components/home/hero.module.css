@@ -1,7 +1,15 @@
 .hero { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding-top: calc(72px + var(--s4)); overflow: clip; }
-.intro { padding-inline: var(--edge); }
+.intro { display: flex; justify-content: space-between; gap: var(--s5); padding-inline: var(--edge); }
+.me { flex: none; width: clamp(150px, 17vw, 260px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
 .intro h1 { max-width: 20.500em; font-size: var(--h2); line-height: 1.08; letter-spacing: -0.038em; }
 .intro p { margin-top: 21px; max-width: 44em; color: var(--mute); }
 .photo { align-self: end; margin: var(--s4) var(--edge) var(--s3); }
 .photo img { display: block; width: 100%; height: clamp(240px, calc(100svh - 470px), 620px); object-fit: cover; object-position: 50% 100%; border-radius: var(--radius); }
 .photo figcaption { margin-top: var(--s2); color: var(--mute); }
+/* beside the portrait, the words start at its top edge and end on its bottom one */
+@media (min-width: 761px) {
+  .intro > div { display: flex; flex-direction: column; justify-content: space-between; }
+  .intro h1, .intro p { text-box: trim-both cap alphabetic; }
+  .me { align-self: flex-start; }
+}
+@media (max-width: 760px) { .intro { flex-direction: column-reverse; gap: var(--s4); } .me { width: 110px; } }
