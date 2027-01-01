@@ -12,6 +12,7 @@ const LINES: Record<string, string> = {
   gencad: "describe a part, get the CAD.",
   knob: "turn for volume, press to pause.",
   hwlog: "catches the crash and finds the line.",
+  cameraboi: "gives a coding agent eyes on your desk.",
   leap: "thumbs-up opens the mic.",
 };
 

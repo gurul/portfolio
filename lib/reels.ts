@@ -9,7 +9,6 @@ export const LINES: Record<Slug, string> = {
   harborline: "alerts, shelters and safer routes, checked before you read them.",
   slideflow: "rehearse a talk and see where the time went.",
   debrief: "memory that coding agents keep, prune and correct themselves.",
-  cameraboi: "gives a coding agent eyes on your desk.",
 };
 
 /** Recorded clips of the real booth site, in public/media/reels/storeybox-<key>.mp4 */

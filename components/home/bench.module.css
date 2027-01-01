@@ -12,7 +12,7 @@
 .wide h3 span { font-weight: 400; color: #b9d6cb; }
 .wide h3 a { text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: rgb(255 255 255 / 0.45); }
 .wide p { margin-top: 4px; max-width: 36em; }
-.grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px clamp(12px, 1.5vw, 20px); margin-top: clamp(64px, 11vh, 120px); }
+.grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px clamp(12px, 1.5vw, 20px); margin-top: clamp(64px, 11vh, 120px); }
 .grid li { scroll-margin-top: 88px; }
 .bench :focus-visible { outline-color: #fff; }
 @media (max-width: 1000px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

@@ -8,7 +8,7 @@
 .stage { position: relative; border-radius: var(--radius); isolation: isolate; }
 .eve, .handyman { height: clamp(520px, 80svh, 820px); overflow: hidden; }
 .storeybox { min-height: clamp(440px, 78svh, 840px); }
-.more { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px clamp(14px, 1.6vw, 22px); }
+.more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px clamp(14px, 1.6vw, 22px); }
 .more li { scroll-margin-top: 88px; }
 @media (max-width: 860px) {
   .lead header { flex-direction: column; align-items: flex-start; }
