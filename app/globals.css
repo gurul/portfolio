@@ -8,7 +8,9 @@
   --line: #e4e4e6;
   --night: #001918;
   --gutter: clamp(16px, 3.2vw, 56px);
-  --radius: clamp(14px, 1.6vw, 24px);
+  --wide: 1320px;
+  --edge: max(var(--gutter), calc((100vw - var(--wide)) / 2));
+  --radius: clamp(14px, 1.6vw, 22px);
   --sans: "Host Grotesk Variable", "Helvetica Neue", Arial, sans-serif;
   --out: cubic-bezier(0.16, 1, 0.3, 1);
   --inout: cubic-bezier(0.65, 0, 0.35, 1);
@@ -30,3 +32,10 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+.skip { position: fixed; z-index: 60; top: 12px; left: 12px; padding: 10px 16px; border-radius: 10px; background: var(--ink); color: var(--paper); transform: translateY(-200%); }
+.skip:focus { transform: none; }
+
+/* A thumbnail grows into its page. */
+::view-transition-group(.morph) { animation-duration: 0.6s; animation-timing-function: var(--inout); }
+::view-transition-old(.morph), ::view-transition-new(.morph) { height: 100%; object-fit: cover; object-position: top; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
