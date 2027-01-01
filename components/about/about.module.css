@@ -1,5 +1,4 @@
 .about { position: relative; isolation: isolate; overflow: hidden; background: var(--night); color: #eef5f2; padding-top: clamp(104px, 18vh, 200px); }
-.sky { position: absolute; z-index: -1; inset: 0 0 auto; width: 100%; height: max(100svh, 760px); mask-image: linear-gradient(#000 70%, transparent); }
 .body { padding-inline: var(--edge); }
 .about a { text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: rgb(238 245 242 / 0.45); transition: text-decoration-color 0.2s; }
 .about a:hover { text-decoration-color: currentColor; }

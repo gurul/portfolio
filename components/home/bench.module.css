@@ -1,5 +1,5 @@
 /* A cutting mat: fine grid, heavier line every five squares. */
-.bench { --fine: rgb(255 255 255 / 0.055); --bold: rgb(255 255 255 / 0.12); color: #f2f7f4; background-color: #0d5c4f;
+.bench { overflow-x: clip; --fine: rgb(255 255 255 / 0.055); --bold: rgb(255 255 255 / 0.12); color: #f2f7f4; background-color: #0d5c4f;
   background-image: linear-gradient(var(--bold) 1px, transparent 1px), linear-gradient(90deg, var(--bold) 1px, transparent 1px), linear-gradient(var(--fine) 1px, transparent 1px), linear-gradient(90deg, var(--fine) 1px, transparent 1px);
   background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-position: center top;
   padding: clamp(88px, 15vh, 168px) var(--edge) clamp(96px, 16vh, 176px); }

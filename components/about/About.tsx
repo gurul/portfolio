@@ -1,6 +1,5 @@
 import { AWARDS, EDUCATION, LINKS, PERSON, RESEARCH } from "@/lib/content";
 import { yearContributions } from "@/lib/github";
-import Sky from "./Sky";
 import s from "./about.module.css";
 
 const Out = ({ href, me, children }: { href: string; me?: boolean; children: React.ReactNode }) => (
@@ -13,7 +12,6 @@ export default async function About() {
   const count = await yearContributions();
   return (
     <section id="about" className={s.about} aria-labelledby="about-title">
-      <Sky />
       <div className={s.body}>
         <h2 id="about-title">
           My name is <Out href={LINKS.instagram}>{PERSON.fullName}</Out>, or Guru (<span lang="te">{PERSON.native}</span>) for short.
@@ -69,7 +67,6 @@ export default async function About() {
         </dl>
       </div>
       <footer className={s.foot}>
-        <p>the sky over the west coast on January 30, 2006, at about 9 pm. every star is where it was.</p>
         <p>
           <Out me href={LINKS.linkedin}>say hello on LinkedIn</Out>
         </p>
