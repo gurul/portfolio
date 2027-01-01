@@ -1,4 +1,3 @@
-import Touch from "./Touch";
 import s from "./hero.module.css";
 
 export default function Hero() {
@@ -10,7 +9,10 @@ export default function Hero() {
         </h1>
         <p>AI Engineer at Era.</p>
       </div>
-      <Touch />
+      <figure className={s.photo}>
+        <img src="/media/hero/cherry-blossoms.webp" alt="Pink cherry blossoms in front of brick gothic halls under a clear blue sky" width={2044} height={997} fetchPriority="high" />
+        <figcaption>University of Washington cherry blossoms</figcaption>
+      </figure>
     </section>
   );
 }
