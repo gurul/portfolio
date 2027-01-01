@@ -12,7 +12,6 @@ export default function Work({ active }: SceneProps) {
   const list = useRef<HTMLOListElement>(null);
   const line = useRef<HTMLElement>(null);
   const fill = useRef<HTMLLIElement>(null);
-  const pics = useRef<HTMLDivElement>(null);
   const pinned = useRef(false);
   // a jump that has to travel names its destination up front, so the line skips the stops between
   const jump = useRef<{ to: number; until: number } | null>(null);
@@ -47,9 +46,6 @@ export default function Work({ active }: SceneProps) {
       else to = jump.current.to;
     }
     if (to !== index) setIndex(to);
-    // the site in the frame scrolls as its job goes by
-    const shot = pics.current?.children[to]?.querySelector<HTMLElement>("img:not([src$=svg])");
-    if (shot) shot.style.transform = `translateY(${-Math.max(0, Math.min(shot.offsetHeight - shot.parentElement!.offsetHeight, shot.parentElement!.offsetHeight)) * clamp((at - to - 0.15) / 0.75)}px)`;
     // stops differ in width on a phone, so measure the line to where the current one sits
     const bar = fill.current!;
     const stop = bar.parentElement!.children[to] as HTMLElement;
@@ -84,17 +80,11 @@ export default function Work({ active }: SceneProps) {
 
       <div ref={track} className={s.track}>
         <div ref={stage} className={s.stage}>
-          <div ref={pics} className={s.pics}>
+          <div className={s.pics}>
             {ROLES.map((job, i) => (
-              <div key={job.org + job.when} className={s.pic} data-in={i <= index} data-on={i === index} inert={i !== index}>
-                <a className={s.bar} href={`https://${job.site}`} target="_blank" rel="noreferrer">
-                  <span>{job.site}</span>
-                  <span>open</span>
-                </a>
-                <div className={s.view} style={{ background: job.colour }}>
-                  {job.pic ? <img src={`/media/work/${job.pic}.webp`} alt={`${job.short}'s website`} loading="lazy" /> : job.logo ? <img className={s.logo} src={`/media/work/${job.logo}.svg`} alt={job.short} loading="lazy" /> : <span className={s.name2}>{job.short}</span>}
-                </div>
-              </div>
+              <a key={job.org + job.when} className={s.pic} data-in={i <= index} data-on={i === index} inert={i !== index} style={{ background: job.colour }} href={`https://${job.site}`} target="_blank" rel="noreferrer" aria-label={`open ${job.site}`}>
+                {job.pic ? <img src={`/media/work/${job.pic}.webp`} width={1920} height={1440} alt="" loading="lazy" /> : job.logo ? <img className={s.logo} src={`/media/work/${job.logo}.svg`} alt="" loading="lazy" /> : <span className={s.name2}>{job.short}</span>}
+              </a>
             ))}
           </div>
           <nav ref={line} className={s.line} aria-label="jump to a job">
