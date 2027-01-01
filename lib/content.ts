@@ -170,6 +170,7 @@ export const AWARDS = [
   { what: "Judge, IA40 Hackathon", by: "Vercel x OpenAI x Madrona", for: "" },
   { what: "International Editorial Board", by: "The AI Collective, 200K+ readers", for: "" },
   { what: "Peer Reviewer", by: "PLOS", for: "" },
+  { what: "Selected for the Corpus Hub", by: "XERJ, 27K+ GitHub stars", for: "gencad" },
   { what: "H. Watson Scholarship", by: "", for: "" },
 ];
 
