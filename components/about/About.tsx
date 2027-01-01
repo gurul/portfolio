@@ -1,4 +1,4 @@
-import { AWARDS, LINKS, RESEARCH } from "@/lib/content";
+import { AWARDS, LINKS, PERSON, RESEARCH } from "@/lib/content";
 import { totalContributions } from "@/lib/github";
 import s from "./about.module.css";
 
@@ -60,8 +60,12 @@ export default async function About() {
       </div>
       <footer className={s.foot}>
         <p>
-          <Out me href={LINKS.linkedin}>say hello</Out>
+          <a href={`mailto:${PERSON.email}`}>say hello</a>
         </p>
+        <ul className={s.hello}>
+          <li><a href={`mailto:${PERSON.email}`}>{PERSON.email}</a></li>
+          <li><Out me href={LINKS.instagram}>@gurulingamallu</Out></li>
+        </ul>
         <div className={s.walk}>
           <picture>
             <source media="(max-aspect-ratio: 1)" srcSet="/media/about/athens-tall.webp" />

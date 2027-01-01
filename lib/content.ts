@@ -13,6 +13,7 @@ export const PERSON = {
   line: "I build at the intersection of AI, memory, human experience, and the physical world.",
   now: "AI Engineer at Era",
   location: "Seattle, Washington",
+  email: "guru.lingamallu@gmail.com",
 };
 
 export const LINKS = {
