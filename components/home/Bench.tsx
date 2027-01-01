@@ -19,12 +19,12 @@ export default function Bench() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const cards = useRef<Partial<Record<BenchSlug, HTMLLIElement | null>>>({});
   const scene = useRef<Scene | null>(null);
-  const m = useRef({ dirty: true, on: null as BenchSlug | null, over: false, tour: -1, wait: 0.5 });
+  const m = useRef({ dirty: true, hover: null as BenchSlug | null, key: null as BenchSlug | null, over: false, idle: 0, tour: -1, wait: 0.5 });
   const [view, setView] = useState<View | null>(null);
   const [ready, setReady] = useState(false);
   const [held, setHeld] = useState<BenchSlug | null>(null);
   const [told, setTold] = useState(ARM); // the last one picked up
-  const [load, setLoad] = useState(false);
+  const [load, setLoad] = useState(0); // counts up when the scene has to be built again
   const still = useReducedMotion();
   const size = useRef({ w: 0, h: 0 });
   const seen = useRef<View | null>(null);
@@ -47,7 +47,7 @@ export default function Bench() {
   }, [box]);
 
   useEffect(() => {
-    if (isNear) setLoad(true);
+    if (isNear) setLoad((n) => n || 1);
   }, [isNear]);
   useEffect(() => {
     if (!load) return;
@@ -57,12 +57,17 @@ export default function Bench() {
       const [{ createStage }, { loadArm }, { createDrive }] = await Promise.all([import("@/bench/so101/stage"), import("@/bench/so101/model"), import("@/bench/so101/drive")]);
       const arm = await loadArm("/media/so101/arm.bin");
       if (gone || !canvas.current) return arm.dispose();
-      const stage = createStage(canvas.current);
+      const el = canvas.current;
+      const again = () => setLoad((n) => n + 1); // the browser took the graphics back while we were away
+      el.addEventListener("webglcontextrestored", again);
+      const stage = createStage(el);
       stage.scene.add(arm.root);
       const drive = createDrive(arm.joints, { x: 0.17, y: -0.11 });
       stage.look(seen.current!, size.current.w, size.current.h);
       scene.current = { stage, drive, pose: arm.pose };
+      m.current.dirty = true;
       clean = () => {
+        el.removeEventListener("webglcontextrestored", again);
         arm.dispose();
         stage.dispose();
         scene.current = null;
@@ -75,11 +80,32 @@ export default function Bench() {
     };
   }, [load]);
 
+  // Leaving for another tab or window: forget the pointer, so the arm carries on by itself when you are back.
+  useEffect(() => {
+    const away = () => {
+      Object.assign(m.current, { hover: null, key: null, over: false, dirty: true, wait: 0.9 });
+    };
+    addEventListener("blur", away);
+    addEventListener("pageshow", away);
+    document.addEventListener("visibilitychange", away);
+    return () => {
+      removeEventListener("blur", away);
+      removeEventListener("pageshow", away);
+      document.removeEventListener("visibilitychange", away);
+    };
+  }, []);
+
   useFrame((_, dt) => {
     const { stage, drive, pose } = scene.current!;
     const o = m.current;
     const spots = seen.current!.spots;
-    if (o.on) drive.take(spots.find((c) => c.slug === o.on)!);
+    const on = o.hover ?? o.key;
+    if (o.over && !on && (o.idle += dt) > 2.5) o.over = false; // a pointer left lying on the bench
+    if (on) {
+      o.tour = spots.findIndex((c) => c.slug === on);
+      o.wait = 0.9;
+      drive.take(spots[o.tour]);
+    }
     else if (o.over || still) drive.take(null);
     else if ((o.wait -= dt) < 0) {
       o.tour = (o.tour + 1) % spots.length;
@@ -98,15 +124,15 @@ export default function Bench() {
     }
   }, ready && active);
 
-  const point = (slug: BenchSlug | null) => {
-    const o = m.current;
-    if (slug) o.tour = seen.current!.spots.findIndex((c) => c.slug === slug);
-    o.on = slug;
-    o.wait = 0.9;
-  };
+  // Read from what is under the pointer on every move, never from enter and leave, which go missing between tabs.
   const steer = (e: PointerEvent) => {
-    if (e.pointerType !== "mouse" || m.current.on) return;
-    m.current.over = true;
+    if (e.pointerType !== "mouse") return;
+    const o = m.current;
+    const id = (e.target as Element).closest("li")?.id;
+    o.hover = CARDS.find((c) => c.slug === id)?.slug ?? null;
+    o.over = true;
+    o.idle = 0;
+    if (o.hover) return;
     const r = box.current!.getBoundingClientRect();
     scene.current?.drive.point(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2, scene.current.stage.camera);
   };
@@ -123,15 +149,15 @@ export default function Bench() {
           <em>{told.blurb}</em>
         </p>
       </header>
-      <div ref={box} className={s.box} onPointerMove={steer} onPointerLeave={() => { m.current.over = false; point(null); }}>
+      <div ref={box} className={s.box} onPointerMove={steer} onPointerOver={steer} onPointerLeave={() => { m.current.over = false; m.current.hover = null; }}>
         <ul className={s.floor} data-placed={!!view} style={view ? { transform: view.matrix } : undefined}>
           {CARDS.map((b) => {
             const at = view?.spots.find((c) => c.slug === b.slug);
             return (
               <li key={b.slug} id={b.slug} ref={(el) => { cards.current[b.slug] = el; }}
                 style={at && { left: (at.y - CARD.w / 2) * UNIT, top: (at.x - CARD.h / 2) * UNIT, width: CARD.w * UNIT }}>
-                <a href={b.href} target="_blank" rel="noreferrer" data-front={held === b.slug} onPointerEnter={() => point(b.slug)} onPointerLeave={() => point(null)}
-                  onFocus={(e) => e.currentTarget.matches(":focus-visible") && point(b.slug)} onBlur={() => point(null)}>
+                <a href={b.href} target="_blank" rel="noreferrer" data-front={held === b.slug}
+                  onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) m.current.key = b.slug; }} onBlur={() => { m.current.key = null; }}>
                   <span className={s.card}>
                     <Emblem slug={b.slug} />
                   </span>

@@ -33,8 +33,8 @@ export default function Film({ film, length, poster, name }: Props) {
     const io = new IntersectionObserver(([e]) => {
       // how much of it is showing, out of the most that could
       const seen = e.intersectionRect.height / Math.min(e.boundingClientRect.height, e.rootBounds?.height ?? innerHeight);
-      if (seen >= 0.6) setActive(true);
-      else if (seen < 0.35) setActive(false);
+      if (seen >= 0.5) setActive(true);
+      else if (seen < 0.3) setActive(false);
       if (!e.isIntersecting) {
         setChoice(null);
         player.current?.seekTo(still ? poster * 2 : 0);
@@ -44,8 +44,14 @@ export default function Film({ film, length, poster, name }: Props) {
     return () => io.disconnect();
   }, [still, poster]);
   useEffect(() => {
-    if (active && on) player.current?.play();
-    else player.current?.pause();
+    if (!active || !on) return player.current?.pause();
+    // keep it going: a tab switch, a slow load or the browser itself can stop a film that should be playing
+    const go = () => {
+      if (!document.hidden && player.current && !player.current.isPlaying()) player.current.play();
+    };
+    go();
+    const t = setInterval(go, 400);
+    return () => clearInterval(t);
   }, [active, on, wide > 0]);
   return (
     <div ref={ref} className={s.film}>

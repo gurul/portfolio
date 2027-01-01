@@ -6,33 +6,79 @@ type Box = { f: number; w: number; h: number };
 const pop = (f: number, at: number, damping = 13) => (f < at ? 0 : spring({ frame: f - at, fps: 30, config: { damping, stiffness: 180, mass: 0.7 } }));
 const INK = "#0b0b0f";
 
-/** eve using the Mac: its cursor picks a day, then stops at the button until someone says yes. */
-export function Skydive({ f, w, h, narrow }: Box & { narrow: boolean }) {
-  const end = T.booked + 20;
-  if (f < T.page || f > end + 14) return null;
-  const inn = pop(f, T.page, 16), gone = go(f, end, end + 12, Easing.in(Easing.cubic));
-  const W = narrow ? w * 0.88 : w * 0.66, H = h * (narrow ? 0.54 : 0.66), days = 7, cell = (W * 0.84) / days, left = W * 0.08, top = H * 0.38;
-  const day = { x: left + cell * 5.5, y: top + cell * 0.42 }, button = { x: W / 2, y: H * (narrow ? 0.7 : 0.8) };
-  const start = { x: W * 0.1, y: H * 1.05 }, a = go(f, T.page + 8, T.pick, ease), b = go(f, T.pick + 4, T.hover, ease);
-  const at = { x: mix(mix(start.x, day.x, a), button.x + W * 0.1, b), y: mix(mix(start.y, day.y, a), button.y + 10, b) };
-  const press = (t: number) => 1 - 0.18 * Math.max(0, 1 - Math.abs(f - t) / 4);
-  const picked = pop(f, T.pick), booked = pop(f, T.booked, 11), fall = (f - T.page) / 90;
+const EACH = 15; // thirtieths in each app
+
+/** eve using the Mac itself, as fast as you can say it: calendar, mail, slides, files, one cursor through all four. */
+export function Mac({ f, w, h, narrow }: Box & { narrow: boolean }) {
+  const end = T.tidy + 20;
+  if (f < T.desk || f > end + 14) return null;
+  const gone = go(f, end, end + 12, Easing.in(Easing.cubic));
+  const W = w * (narrow ? 0.9 : 0.72), H = h * (narrow ? 0.56 : 0.66), gap = 26, cw = (W - gap) / 2, ch = (H - gap) / 2;
+  const home = (i: number) => ({ x: (i % 2) * (cw + gap), y: Math.floor(i / 2) * (ch + gap) });
+  const from = (i: number) => T.drag + i * EACH;
+  // where the cursor goes in each app, in shares of its window, and when
+  const way: [x: number, y: number, at: number][][] = [
+    [[0.2, 0.84, 3], [0.66, 0.5, 10]], [[0.3, 0.45, 3], [0.82, 0.82, 11]], [[0.2, 0.8, 3], [0.8, 0.36, 11]], [[0.24, 0.6, 3], [0.74, 0.6, 11]],
+  ];
+  const stops = [{ at: T.drag - 10, x: W * 0.5, y: H * 1.1 }, ...way.flatMap((app, i) => app.map(([x, y, at]) => ({ at: from(i) + at, x: home(i).x + x * cw, y: home(i).y + y * ch }))), { at: T.tidy + 12, x: W * 0.5, y: H * 0.5 }];
+  const where = (g: number) => {
+    const n = Math.max(0, stops.findLastIndex((s) => g >= s.at)), a = stops[n], b = stops[Math.min(n + 1, stops.length - 1)];
+    const t = a === b ? 1 : go(g, a.at, b.at, Easing.inOut(Easing.cubic));
+    return { x: mix(a.x, b.x, t), y: mix(a.y, b.y, t) };
+  };
+  const bar = (x: number, y: number, long: number, tall: number, fill: string, key?: string | number) => <rect key={key} x={x} y={y} width={Math.max(0, long)} height={tall} rx={tall / 2} fill={fill} />;
+  const app = (i: number) => {
+    const g = f - from(i), act = go(g, 3, 11, ease), done = pop(f, from(i) + 11, 11);
+    if (i === 0) return ( // a meeting dragged to its day
+      <>
+        {Array.from({ length: 15 }, (_, k) => <rect key={k} x={18 + (k % 5) * 74} y={52 + Math.floor(k / 5) * 62} width="66" height="54" rx="9" fill="#eef1f5" />)}
+        <rect x="18" y="176" width="66" height="26" rx="8" fill="#ffab1a" /><rect x="314" y="52" width="66" height="54" rx="8" fill="#12a150" />
+        <rect x={mix(36, 240, act)} y={mix(190, 114, act)} width="66" height={mix(32, 54, done)} rx="9" fill="#ff4a3d" />
+      </>
+    );
+    if (i === 1) return ( // a mail written and sent
+      <>
+        {bar(24, 58, 90, 12, "#c9d6e2")}{[0, 1, 2].map((k) => bar(24, 92 + k * 28, [330, 290, 210][k] * go(g, 2 + k * 2.4, 5.4 + k * 2.4), 12, INK, k))}
+        <rect x="270" y="180" width="110" height="48" rx="24" fill={done ? "#12a150" : "#2c5bff"} />
+        <path d="M0 0 34-13 20 17 14 5Z" fill="#fff" transform={`translate(${308 + 90 * done} ${204 - 70 * done}) rotate(${-14 * done})`} opacity={1 - Math.max(0, done - 0.7) * 3.3} />
+        {done > 0.6 && <path d="M312 204l9 9 18-19" stroke="#fff" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" />}
+      </>
+    );
+    if (i === 2) return ( // a slide drawing its own chart
+      <>
+        {bar(24, 56, 170 * go(g, 1, 6), 18, INK)}
+        {[0.34, 0.52, 0.44, 0.72, 1].map((v, k) => { const up = 142 * v * pop(f, from(i) + 3 + k * 1.8, 12); return <rect key={k} x={24 + k * 73} y={236 - up} width="58" height={up} rx="9" fill={k === 4 ? "#6a35ff" : "#cbbcff"} />; })}
+      </>
+    );
+    return ( // files put away
+      <>
+        <g transform={`translate(${mix(232, 125, pop(f, T.tidy + 2, 14))} 70) scale(1.25)`}><path d="M4 18a10 10 0 0 1 10-10h28l10 12h54a10 10 0 0 1 10 10v50a10 10 0 0 1-10 10H14A10 10 0 0 1 4 80Z" fill="#1d7fd6" /><path d="M4 36a8 8 0 0 1 8-8h96a8 8 0 0 1 8 8v44a10 10 0 0 1-10 10H14A10 10 0 0 1 4 80Z" fill="#37a7ff" />{done > 0.3 && <path d="M44 57 55 68 78 44" stroke="#fff" strokeWidth="8" fill="none" strokeLinecap="round" strokeLinejoin="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1 - Math.min(1, done)} />}</g>
+        {["#ff4a3d", "#12a150", "#ffab1a"].map((c, k) => { const t = go(g, 3 + k, 10 + k, ease); return t < 1 && (
+          <g key={c} transform={`translate(${mix(34 + k * 42, 290, t)} ${mix(84 + k * 26, 120, t)}) scale(${mix(0.86, 0.3, t * t)})`}><path d="M8 0h46l26 26v66a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8Z" fill="#fff" stroke="#c9d6e2" strokeWidth="3" /><rect x="14" y="40" width="50" height="9" rx="4" fill={c} /><rect x="14" y="58" width="40" height="9" rx="4" fill="#c9d6e2" /></g>
+        ); })}
+      </>
+    );
+  };
+  const at = where(f), press = stops.some((s) => Math.abs(f - s.at) < 1.6);
   return (
     <>
-      <div style={{ position: "absolute", left: 0, right: 0, top: h * 0.15, height: 0, display: "flex", alignItems: "center", paddingLeft: w * (narrow ? 0.46 : 0.47), fontSize: narrow ? 92 : 112, lineHeight: 1, whiteSpace: "nowrap", opacity: go(f, T.hover + 12, T.hover + 18) * (1 - go(f, T.booked + 14, T.booked + 20)) }}>{f < T.booked ? "book it?" : "booked!"}</div>
-      <div style={{ position: "absolute", left: (w - W) / 2, top: h * 0.29, width: W, height: H, borderRadius: 40, overflow: "hidden", background: "#fff", color: INK, boxShadow: "0 40px 90px rgb(0 20 60 / .3)", transform: `translateY(${(1 - inn) * h + gone * h}px)` }}>
-        <svg viewBox="0 0 1000 250" preserveAspectRatio="xMidYMid slice" style={{ position: "absolute", left: 0, top: 0, width: "100%", height: H * 0.34, background: "#bfe4ff" }}>
-          <g fill="#fff"><ellipse cx={180 - fall * 60} cy="190" rx="120" ry="34" /><ellipse cx={860 - fall * 40} cy="70" rx="100" ry="28" /></g>
-          <g transform={`translate(${470 + Math.sin(f / 9) * 14} ${30 + fall * 34}) rotate(${Math.sin(f / 9) * 7}) scale(0.82)`} strokeLinecap="round">
-            <path d="M-78 62C-78 6-40-20 0-20S78 6 78 62C58 46 38 46 26 62 12 46-12 46-26 62-38 46-58 46-78 62Z" fill="#ff4a3d" /><path d="M-26 62C-12 46 12 46 26 62 26 10 14-20 0-20S-26 10-26 62Z" fill="#ffd23c" />
-            <path d="M-76 62 0 128 76 62M-26 62 0 128 26 62" stroke={INK} strokeWidth="2.5" fill="none" /><circle cy="124" r="10" fill={INK} /><path d="M0 138v24M0 140l-20-16M0 140l20-16M0 162l-12 24M0 162l12 24" stroke={INK} strokeWidth="9" fill="none" />
-          </g>
-        </svg>
-        {Array.from({ length: days }, (_, i) => (
-          <div key={i} style={{ position: "absolute", left: left + cell * i + cell * 0.08, top, width: cell * 0.84, height: cell * 0.84, display: "grid", placeItems: "center", borderRadius: cell * 0.26, fontSize: cell * 0.4, letterSpacing: "-0.04em", background: i === 5 && picked ? "#ff4a3d" : "#eef1f5", color: i === 5 && picked ? "#fff" : INK, transform: `scale(${i === 5 ? 1 + 0.14 * picked : 1})` }}>{i + 9}</div>
-        ))}
-        <div style={{ position: "absolute", left: button.x - W * 0.24, top: button.y - 52, width: W * 0.48, height: 104, display: "grid", placeItems: "center", borderRadius: 60, background: booked ? "#12a150" : INK, color: "#fff", fontSize: 54, transform: `scale(${press(T.booked) * (1 + 0.08 * booked)})` }}>{booked ? "✓" : "book"}</div>
-        <svg viewBox="0 0 24 24" width="92" height="92" style={{ position: "absolute", left: at.x, top: at.y, transform: `scale(${press(T.pick) * press(T.booked)})`, transformOrigin: "20% 10%" }}><path d="M5 2v17l4.6-4.3 3 6.8 3.2-1.4-3-6.6H19Z" fill={INK} stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" /></svg>
+      <div style={{ position: "absolute", left: 0, right: 0, top: h * 0.15, height: 0, display: "flex", alignItems: "center", paddingLeft: w * (narrow ? 0.47 : 0.48), fontSize: narrow ? 92 : 112, lineHeight: 1, whiteSpace: "nowrap", opacity: go(f, T.tidy + 4, T.tidy + 9) * (1 - go(f, T.tidy + 17, T.tidy + 24)) }}>all set.</div>
+      <div style={{ position: "absolute", left: (w - W) / 2, top: h * 0.29, width: W, height: H, transform: `translateY(${gone * h}px)` }}>
+        {[0, 1, 2, 3].map((i) => {
+          const inn = pop(f, from(i) - 5, 15);
+          if (!inn) return null;
+          return (
+            <svg key={i} viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" style={{ position: "absolute", left: home(i).x, top: home(i).y, width: cw, height: ch, borderRadius: 30, background: "#fff", boxShadow: "0 24px 60px rgb(0 20 60 / .26)", transform: `translateY(${(1 - inn) * 90}px) scale(${mix(0.72, 1, inn)})`, opacity: Math.min(1, inn * 2) }}>
+              {["#ff5f57", "#febc2e", "#28c840"].map((c, k) => <circle key={c} cx={22 + k * 18} cy="22" r="6" fill={c} />)}
+              {app(i)}
+            </svg>
+          );
+        })}
+        {/* the cursor, and the streak it leaves at this speed */}
+        {[3, 2.25, 1.5, 0.75, 0].map((lag, i) => {
+          const p = lag ? where(f - lag) : at;
+          return <svg key={lag} viewBox="0 0 24 24" width="92" height="92" style={{ position: "absolute", left: p.x, top: p.y, opacity: lag ? 0.09 + i * 0.06 : 1, transform: `scale(${!lag && press ? 0.84 : 1})`, transformOrigin: "20% 10%" }}><path d="M5 2v17l4.6-4.3 3 6.8 3.2-1.4-3-6.6H19Z" fill={INK} stroke="#fff" strokeWidth="1.5" strokeLinejoin="round" /></svg>;
+        })}
       </div>
     </>
   );

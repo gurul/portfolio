@@ -33,14 +33,21 @@ export function createDrive(joints: Joint[], rest: { x: number; y: number }) {
   /** 0 flat on the bench, 1 tipped up, for each card by name */
   const lift: Record<string, number> = {};
 
-  function place() {
+  const to: Angles = [...q];
+  /** Works the joints out, then lets them follow: a tenth of a second behind, so nothing ever snaps. Returns how far they still have to go. */
+  function place(dt: number) {
     want.set(axis.x + now.reach * Math.cos(now.pan), axis.y + now.reach * Math.sin(now.pan), now.z);
-    arm.solve(q, want, now.tilt);
-    q[4] = clamp(now.pan, arm.limits[4][0], arm.limits[4][1]); // the jaws stay square to the cards whichever way the base turns
-    q[5] = Math.max(now.jaw, arm.limits[5][0]);
-    arm.place(q);
+    arm.aim(to, want, now.tilt);
+    to[4] = clamp(now.pan, arm.limits[4][0], arm.limits[4][1]); // the jaws stay square to the cards whichever way the base turns
+    to[5] = Math.max(now.jaw, arm.limits[5][0]);
+    let left = 0;
+    for (let i = 0; i < 6; i++) {
+      q[i] = damp(q[i], to[i], 26, dt);
+      left = Math.max(left, Math.abs(to[i] - q[i]));
+    }
+    return left;
   }
-  place();
+  place(1);
 
   return {
     q,
@@ -81,7 +88,7 @@ export function createDrive(joints: Joint[], rest: { x: number; y: number }) {
         const p = polar(ex, card.y);
         const off = Math.hypot(now.reach * Math.cos(now.pan) - p.reach * Math.cos(p.pan), now.reach * Math.sin(now.pan) - p.reach * Math.sin(p.pan));
         held ||= off < 0.012;
-        goal = { ...p, z: ez + TIPS + Math.min(0.07, off * 0.9), tilt: -84 * RAD, jaw: held ? SHUT : OPEN };
+        goal = { ...p, z: ez + TIPS + Math.min(0.07, off * 0.9), tilt: -78 * RAD, jaw: held ? SHUT : OPEN };
       }
       let far = 0;
       for (const k of ["pan", "reach", "z", "tilt", "jaw"] as const) {
@@ -95,7 +102,7 @@ export function createDrive(joints: Joint[], rest: { x: number; y: number }) {
         if (Math.abs(lift[k] - to) < 0.001) lift[k] = to;
         else far = 1;
       }
-      place();
+      far = Math.max(far, place(dt));
       moving = far > 0.0006;
     },
   };

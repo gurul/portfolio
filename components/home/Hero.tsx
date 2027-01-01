@@ -10,7 +10,8 @@ export default function Hero() {
         <p>AI Engineer at Era.</p>
       </div>
       <figure className={s.photo}>
-        <img src="/media/hero/cherry-blossoms.webp" alt="Pink cherry blossoms in front of brick gothic halls under a clear blue sky" width={2044} height={997} fetchPriority="high" />
+        <img src="/media/hero/rainbow.webp" alt="A rainbow coming down through dark storm clouds behind a raised white crane, over dry golden grass" width={1170} height={752} fetchPriority="high" />
+        <figcaption>off the highway, somewhere heading south</figcaption>
       </figure>
     </section>
   );

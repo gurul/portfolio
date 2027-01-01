@@ -9,8 +9,8 @@ export const UNIT = 1600;
 
 const ORDER: BenchSlug[] = ["pika", "gencad", "knob", "hwlog", "cameraboi", "leap"];
 // wide: dealt in an arc around the arm. tall: two rows of three in front of it.
-const ARC = [[0.085, -0.332], [0.212, -0.202], [0.277, -0.068], [0.277, 0.068], [0.212, 0.202], [0.085, 0.332]];
-const ROWS = [[0.162, -0.128], [0.162, 0], [0.162, 0.128], [0.342, -0.128], [0.342, 0], [0.342, 0.128]];
+const ARC = [[0.1, -0.318], [0.212, -0.202], [0.277, -0.068], [0.277, 0.068], [0.212, 0.202], [0.1, 0.318]];
+const ROWS = [[0.196, -0.128], [0.196, 0], [0.196, 0.128], [0.372, -0.128], [0.372, 0], [0.372, 0.128]];
 
 export type View = { tall: boolean; sign: number[]; spots: Spot[]; eye: number[]; at: number[]; fov: number; matrix: string };
 
@@ -18,7 +18,7 @@ export function createView(w: number, h: number): View {
   const aspect = w / h;
   const tall = aspect < 0.95;
   const spots = (tall ? ROWS : ARC).map(([x, y], i) => ({ slug: ORDER[i], x, y }));
-  const at = tall ? [0.15, 0, 0.16] : [0.13, 0, 0.126];
+  const at = tall ? [0.175, 0, 0.16] : [0.13, 0, 0.126];
   const lift = ((tall ? 50 : 41) * Math.PI) / 180;
   const fov = 24;
   const high = Math.max(tall ? 0.6 : 0.62, (tall ? 0.42 : 0.92) / aspect); // metres of bench the frame shows, top to bottom
