@@ -32,7 +32,7 @@ export default async function About() {
 
         <dl className={s.facts}>
           <div id="research">
-            <dt>research</dt>
+            <dt>Research</dt>
             {RESEARCH.map((r) => (
               <dd key={r.href}>
                 <Out href={r.href}>{r.title}</Out>
@@ -43,7 +43,7 @@ export default async function About() {
             ))}
           </div>
           <div>
-            <dt>recognition</dt>
+            <dt>Recognition</dt>
             {AWARDS.map((a) => (
               <dd key={a.what}>
                 {a.what}

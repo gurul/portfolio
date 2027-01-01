@@ -141,8 +141,8 @@ export default function Bench() {
     <section ref={near} id="bench" className={s.bench} aria-labelledby="bench-title">
       <header>
         <div>
-          <h2 id="bench-title">the bench</h2>
-          <p>hardware projects I build and tinker with, shown to you by my robot arm.</p>
+          <h2 id="bench-title">The bench</h2>
+          <p>Hardware projects I build and tinker with, shown to you by my robot arm.</p>
         </div>
         <p key={told.slug} className={s.told}>
           <strong>{told.name}</strong> <span>{told.kind}</span>

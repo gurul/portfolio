@@ -50,7 +50,7 @@ const by = (slug: Community["slug"]) => COMMUNITIES.find((c) => c.slug === slug)
 export default function Communities(_: SceneProps) {
   return (
     <section id="communities" className={s.communities} aria-labelledby="communities-title">
-      <h2 id="communities-title">communities I helped start and grow</h2>
+      <h2 id="communities-title">Communities I helped start and grow</h2>
       <div className={s.grid}>
         {(["globalshapers", "shapers", "aic", "cseed"] as const).map((slug) => (
           <Panel key={slug} c={by(slug)} />

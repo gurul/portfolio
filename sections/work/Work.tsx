@@ -74,8 +74,8 @@ export default function Work({ active }: SceneProps) {
   return (
     <section id="work" className={s.work} aria-labelledby="work-title">
       <header className={s.head}>
-        <h2 id="work-title">from research to product</h2>
-        <p className={s.intro}>my work experience, from foundational research to product building and engineering.</p>
+        <h2 id="work-title">From research to product</h2>
+        <p className={s.intro}>My work experience, from foundational research to product building and engineering.</p>
       </header>
 
       <div ref={track} className={s.track}>
