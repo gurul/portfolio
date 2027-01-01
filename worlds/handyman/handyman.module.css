@@ -1,16 +1,17 @@
 /* ---- the page ---- */
-.world { text-align: center; background: #efefed; color: #17434a; font-family: Poppins, var(--sans); }
-.head { display: grid; justify-items: center; gap: 24px; padding: clamp(96px, 14vh, 136px) var(--edge) clamp(20px, 4vh, 40px); }
+.world { background: #efefed; color: #17434a; font-family: Poppins, var(--sans); }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 20px 48px; padding: clamp(96px, 14vh, 136px) var(--edge) clamp(20px, 4vh, 40px); }
 .head h1 { font-size: clamp(50px, 8vw, 116px); font-weight: 500; letter-spacing: -0.06em; }
-.head p { max-width: 32em; text-wrap: balance; }
+.head p { max-width: 27em; }
 .opening { margin-inline: var(--edge); }
 .story { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(28px, 4vw, 64px); padding: clamp(80px, 14vh, 144px) var(--edge); }
 .story h2 { font-size: clamp(23px, 2.1vw, 29px); letter-spacing: -0.035em; line-height: 1.2; margin-bottom: 14px; }
 .award { padding-inline: var(--edge); }
 .award img { width: 100%; height: auto; border-radius: var(--radius); }
-.award figcaption { max-width: 40em; margin: 16px auto 0; text-wrap: balance; font-size: 15px; }
-.links { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 28px; padding: clamp(40px, 8vh, 80px) var(--edge) clamp(72px, 12vh, 120px); }
+.award figcaption { max-width: 40em; margin-top: 16px; font-size: 15px; }
+.links { display: flex; flex-wrap: wrap; gap: 4px 28px; padding: clamp(40px, 8vh, 80px) var(--edge) clamp(72px, 12vh, 120px); }
 .links a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 @media (max-width: 860px) {
+  .head { flex-direction: column; align-items: start; }
   .story { grid-template-columns: minmax(0, 1fr); }
 }
