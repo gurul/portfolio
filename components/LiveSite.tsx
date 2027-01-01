@@ -11,13 +11,13 @@ type Props = { src: string; title: string; active: boolean; address?: string; /*
  */
 export default function LiveSite({ src, title, active, address, width = 1360 }: Props) {
   const view = useRef<HTMLDivElement>(null);
-  const [box, setBox] = useState({ w: 0, h: 0 });
+  const [box, setBox] = useState({ w: 0, h: 0, bar: 0 });
   const [using, setUsing] = useState(false);
   const [ready, setReady] = useState(false);
   useEffect(() => {
     const el = view.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setBox({ w: el.clientWidth, h: el.clientHeight }));
+    const ro = new ResizeObserver(() => setBox({ w: el.clientWidth, h: el.clientHeight, bar: innerWidth - document.documentElement.clientWidth }));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -44,7 +44,7 @@ export default function LiveSite({ src, title, active, address, width = 1360 }: 
       <div ref={view} className={s.view}>
         {box.w > 0 && (
           <iframe src={src} title={title} loading="lazy" onLoad={() => setReady(true)} tabIndex={using ? 0 : -1} allow="camera; microphone; autoplay; clipboard-write"
-            style={{ width: layout, height: box.h / k, transform: `scale(${k})`, opacity: ready ? 1 : 0, pointerEvents: using ? "auto" : "none" }} />
+            style={{ width: layout + box.bar /* its scrollbar, as wide as ours, falls outside the frame */, height: box.h / k, transform: `scale(${k})`, opacity: ready ? 1 : 0, pointerEvents: using ? "auto" : "none" }} />
         )}
         {!using && (
           <button type="button" className={s.use} onClick={() => setUsing(true)} aria-label={`use ${title} here`}>
