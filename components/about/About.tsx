@@ -1,4 +1,4 @@
-import { AWARDS, EDUCATION, LINKS, NARRATIVES, PERSON, RESEARCH } from "@/lib/content";
+import { AWARDS, EDUCATION, LINKS, PERSON, RESEARCH } from "@/lib/content";
 import { yearContributions } from "@/lib/github";
 import Cheetah from "./Cheetah";
 import Sky from "./Sky";
@@ -68,11 +68,6 @@ export default async function About() {
             </dd>
           </div>
         </dl>
-
-        <div className={s.narratives}>
-          <h3>narratives experienced</h3>
-          <p>{NARRATIVES.join(", ")}.</p>
-        </div>
       </div>
       <Cheetah />
       <footer className={s.foot}>

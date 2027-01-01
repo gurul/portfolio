@@ -172,10 +172,6 @@ export const AWARDS = [
   { what: "National rollerskating champion, gold", by: "India, 2013", for: "" },
 ];
 
-// From the about page of the current site. Newest first, except the pinned opener.
-export const NARRATIVES = [
-  "small giants", "islamic art", "you can see everything", "peddi", "the joy of mathematics", "machines of loving grace", "oppenheimer", "interstellar", "the white tiger", "life of pi", "lord of the flies", "1917", "the bhagavad gita", "becoming nobody", "the odyssey", "the deep learning revolution", "the man who knew infinity", "the imitation game", "inception", "iron man", "dune", "meditations", "the knowledge illusion", "bahubali", "rrr", "kalki", "project hail mary", "percy jackson", "the kane chronicles", "the book thief", "never let me go", "trials of apollo", "divergent", "to kill a mockingbird", "sapiens",
-];
 
 export const SITE_URL = (process.env.SITE_URL ?? "https://guru.graystar12.com").replace(/\/+$/, "");
 export const DESCRIPTION =
