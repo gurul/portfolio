@@ -48,16 +48,17 @@ function Eyes() {
 function Hand() {
   return (
     <>
-      <rect width="160" height="200" fill="#e9ece9" />
-      <rect x="26" y="34" width="108" height="36" rx="18" fill="none" stroke="#17434a" strokeWidth="5" />
-      <g transform="translate(58 66) rotate(-8 30 50)" fill="#17434a">
-        <rect x="16" y="0" width="17" height="66" rx="8.5" />
-        <rect x="33" y="36" width="16" height="36" rx="8" />
-        <rect x="49" y="42" width="15" height="32" rx="7.5" />
-        <rect x="64" y="50" width="13" height="28" rx="6.5" />
-        <path d="M16 54h61v24c0 20-12 32-30 32S18 100 12 88L0 68c-4-8 6-14 12-7l4 5z" />
+      <rect width="160" height="200" fill="#dfe3ff" />
+      <rect x="30" y="36" width="100" height="40" rx="12" fill="#fff" stroke="#4353ff" strokeWidth="5" />
+      <g>
+        <g transform="translate(62 117) scale(-.235 .235)" strokeWidth="114">
+          <path d="M-102.5 214.2L-152.1-3.4" stroke="#6572ff" />
+          <path d="M-132.2-3.3L-242-197.7" stroke="#4353ff" />
+          <circle cx="-57.6" cy="23" r="72" fill="#838dff" />
+          <circle cx="4.5" cy="40.4" r="72" fill="#a1a9ff" />
+          <circle cx="62.5" cy="69.6" r="72" fill="#bbc1ff" />
+        </g>
       </g>
-      <rect x="77" y="69" width="9" height="11" rx="4.5" fill="#a9e7ee" transform="rotate(-8 82 74)" />
     </>
   );
 }

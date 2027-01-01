@@ -7,6 +7,8 @@
 .grid h3 a { text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: #b9b9bd; }
 .grid h3 span { color: var(--mute); font-weight: 400; }
 .grid p { margin-top: 4px; max-width: 37em; }
-.globe { position: relative; overflow: hidden; height: min(820px, 88svh); border-radius: var(--radius); }
-.grid article:is(:first-child, :last-child) { grid-column: 1 / -1; }
-@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } .site { aspect-ratio: 4 / 5; } .globe { height: 540px; } }
+.globe { position: relative; overflow: hidden; height: min(640px, 74svh); border-radius: var(--radius); }
+.grid article:is(.globalshapers, .cseed) { grid-column: 1 / -1; }
+.cseed { display: grid; grid-template-columns: 5fr 7fr; gap: 0 clamp(20px, 2.4vw, 32px); align-items: end; }
+.cseed h3 { margin-top: 0; }
+@media (max-width: 860px) { .cseed { display: block; } .cseed h3 { margin-top: 18px; } .grid { grid-template-columns: minmax(0, 1fr); } .site { aspect-ratio: 4 / 5; } .globe { height: 540px; } }

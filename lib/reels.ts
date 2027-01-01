@@ -13,5 +13,3 @@ export const LINES: Record<Slug, string> = {
 
 /** Recorded clips, in order: public/media/reels/<slug>-<clip>.mp4 */
 export const BOOTH = ["booth", "questions", "keepsake", "words"];
-/** Handyman's own demo recording, cut in four. The shopper's name and location are covered. */
-export const HANDYMAN = ["ask", "point", "cart", "done"];

@@ -5,8 +5,7 @@
 a:is(:hover, :focus-visible, [data-front="true"]) {
   .emblem-storeybox > g { translate: 0 -12px; rotate: -5deg; transform-origin: 80px 100px; }
   .emblem-eyes rect { scale: 1.06 0.5; }
-  .emblem-handyman > g { translate: -2px -12px; }
-  .emblem-handyman > rect:last-child { translate: 0 -12px; }
+  .emblem-handyman > g { translate: 5px -9px; }
   .emblem-heylily > g { rotate: 60deg; transform-origin: 80px 102px; }
   .emblem-harborline > g { rotate: 90deg; }
   .emblem-slideflow rect:not(:first-child) { scale: 1 1.22; }

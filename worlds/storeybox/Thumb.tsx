@@ -8,7 +8,7 @@ export default function Thumb() {
   const [ref, active] = useInView<HTMLDivElement>("-10% 0px");
   return (
     <div ref={ref}>
-      <Reel slug="storeybox" name="the booth site" active={active} clips={BOOTH} look="plain" />
+      <Reel slug="storeybox" name="the booth site" active={active} clips={BOOTH} shape="8 / 5" />
     </div>
   );
 }

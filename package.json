@@ -10,10 +10,11 @@
   },
   "dependencies": {
     "@fontsource-variable/host-grotesk": "^6.0.1",
-    "@fontsource/poppins": "^6.0.0",
+    "@remotion/player": "^4.0.553",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "remotion": "^4.0.553",
     "three": "^0.188.0"
   },
   "devDependencies": {

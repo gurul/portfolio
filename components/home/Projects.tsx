@@ -1,4 +1,5 @@
 import Tile from "@/components/Tile";
+import Wake from "@/components/Wake";
 import { PROJECTS } from "@/lib/content";
 import { LINES } from "@/lib/reels";
 import Stage from "./Stage";
@@ -13,6 +14,7 @@ export default function Projects() {
       {PROJECTS.slice(0, 3).map((p) => (
         <Stage key={p.slug} project={p} />
       ))}
+      <Wake />
       <ul className={s.more}>
         {PROJECTS.slice(3).map((p) => (
           <li key={p.slug} id={p.slug}>

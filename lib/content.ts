@@ -72,8 +72,8 @@ export const PROJECTS: Project[] = [
     href: "https://github.com/gurul/handyman",
     hrefLabel: "github.com/gurul/handyman",
     repo: "https://github.com/gurul/handyman",
-    ground: "#efefed",
-    ink: "#17434a",
+    ground: "#dfe3ff",
+    ink: "#16161a",
   },
   {
     slug: "heylily",

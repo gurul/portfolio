@@ -5,7 +5,7 @@ import Emblem from "./Emblem";
 import s from "./tile.module.css";
 
 /** A drawn thumbnail with a name and one line. Used for every project that isn't shown large. */
-export default function Tile({ slug, name, line, href }: { slug: Slug | BenchSlug; name: string; line: string; href: string }) {
+export default function Tile({ slug, name, line, href }: { slug: Slug | BenchSlug; name: string; line?: string; href: string }) {
   const body = (
     <>
       <ViewTransition name={`world-${slug}`} share="morph" default="none">
@@ -14,7 +14,7 @@ export default function Tile({ slug, name, line, href }: { slug: Slug | BenchSlu
         </span>
       </ViewTransition>
       <h3>{name}</h3>
-      <p>{line}</p>
+      {line && <p>{line}</p>}
     </>
   );
   return href.startsWith("/") ? (

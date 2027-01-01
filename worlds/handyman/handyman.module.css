@@ -1,5 +1,5 @@
 /* ---- the page ---- */
-.world { background: #efefed; color: #17434a; font-family: Poppins, var(--sans); }
+.world { background: #fff; color: var(--ink);  }
 .head { display: flex; justify-content: space-between; align-items: end; gap: 20px 48px; padding: clamp(96px, 14vh, 136px) var(--edge) clamp(20px, 4vh, 40px); }
 .head h1 { font-size: clamp(50px, 8vw, 116px); font-weight: 500; letter-spacing: -0.06em; }
 .head p { max-width: 27em; }
@@ -15,3 +15,11 @@
   .head { flex-direction: column; align-items: start; }
   .story { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---- the film ---- */
+.film { position: relative; aspect-ratio: 8 / 5; max-height: 84svh; width: 100%; border-radius: var(--radius); overflow: hidden; background: #fff; }
+.film button { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; border: 1px solid #e4e4e7; border-radius: inherit; }
+.film button:focus-visible { outline-offset: -4px; }
+.film svg { max-width: none; }
+.film button svg { width: 72px; fill: var(--ink); }
+@media (max-width: 700px) { .film { aspect-ratio: 9 / 10; } }

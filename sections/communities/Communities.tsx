@@ -11,7 +11,7 @@ type Community = (typeof COMMUNITIES)[number];
 function Panel({ c }: { c: Community }) {
   const [near, isNear] = useInView<HTMLElement>("600px 0px");
   return (
-    <article ref={near}>
+    <article ref={near} className={s[c.slug]}>
       {c.slug === "cseed" ? (
         <img className={s.photo} src="/media/communities/cseed.webp" width={1600} height={1026} loading="lazy" alt="About thirty cseed members in a classroom, smiling and making a C shape with their hands" />
       ) : c.slug === "globalshapers" ? (
@@ -23,6 +23,7 @@ function Panel({ c }: { c: Community }) {
           <LiveSite src={c.href} title={c.name} active={isNear} />
         </div>
       )}
+      <div>
       <h3>
         <a href={c.href} target="_blank" rel="noreferrer">
           {c.name}
@@ -32,6 +33,7 @@ function Panel({ c }: { c: Community }) {
         </span>
       </h3>
       <p>{c.what}</p>
+      </div>
     </article>
   );
 }
@@ -43,7 +45,7 @@ export default function Communities(_: SceneProps) {
     <section id="communities" className={s.communities} aria-labelledby="communities-title">
       <h2 id="communities-title">communities I helped start and grow</h2>
       <div className={s.grid}>
-        {(["cseed", "shapers", "aic", "globalshapers"] as const).map((slug) => (
+        {(["globalshapers", "shapers", "aic", "cseed"] as const).map((slug) => (
           <Panel key={slug} c={by(slug)} />
         ))}
       </div>
