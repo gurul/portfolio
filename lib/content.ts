@@ -169,6 +169,7 @@ export const AWARDS = [
   { what: "Best Use of the Agent", by: "Sentient Labs Hackathon", for: "harborline" },
   { what: "Judge, IA40 Hackathon", by: "Vercel x OpenAI x Madrona", for: "" },
   { what: "International Editorial Board", by: "The AI Collective, 200K+ readers", for: "" },
+  { what: "Peer Reviewer", by: "PLOS", for: "" },
   { what: "H. Watson Scholarship", by: "", for: "" },
 ];
 
