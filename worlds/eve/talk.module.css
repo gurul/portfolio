@@ -1,4 +1,4 @@
-.talk { position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(44px, 9cqh, 88px); background: #000; color: #fff; border-radius: inherit; container-type: size; cursor: pointer; }
+.talk { overflow: hidden; position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(44px, 9cqh, 88px); background: #000; color: #fff; border-radius: inherit; container-type: size; cursor: pointer; }
 .talk:focus-visible { outline: 2px solid #fff; outline-offset: -10px; }
 .eyes { width: min(46cqw, 62cqh); transition: transform 0.25s var(--out); }
 .talk:active .eyes { transform: scale(0.94, 0.88); }
