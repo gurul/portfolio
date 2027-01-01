@@ -94,10 +94,12 @@ function Harbor() {
   return (
     <>
       <rect width="160" height="200" fill="#1a1a1a" />
+      <g>
       <g transform="translate(18 39) scale(.266)" fill="#fff">
         {sq.map(([x, y, w]) => (
           <rect key={`${x}-${y}`} x={x} y={y} width={w} height={w} rx="8" fill={w === 66 ? "#f5c518" : "#fff"} />
         ))}
+      </g>
       </g>
     </>
   );

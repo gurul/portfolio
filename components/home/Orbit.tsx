@@ -127,6 +127,7 @@ export default function Orbit() {
             }}
             href={p.to}
             className={s.card}
+            data-front={i === front}
             style={style(i, 0)}
             draggable={false}
             aria-label={`${p.name}, ${p.kind}`}

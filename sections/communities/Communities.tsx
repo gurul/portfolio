@@ -3,6 +3,7 @@ import LiveSite from "@/components/LiveSite";
 import { COMMUNITIES } from "@/lib/content";
 import { useInView } from "@/lib/hooks";
 import type { SceneProps } from "@/lib/types";
+import Globe from "./Globe";
 import s from "./communities.module.css";
 
 type Community = (typeof COMMUNITIES)[number];
@@ -13,6 +14,10 @@ function Panel({ c }: { c: Community }) {
     <article ref={near}>
       {c.slug === "cseed" ? (
         <img className={s.photo} src="/media/communities/cseed.webp" width={1600} height={1026} loading="lazy" alt="About thirty cseed members in a classroom, smiling and making a C shape with their hands" />
+      ) : c.slug === "globalshapers" ? (
+        <div className={s.globe}>
+          <Globe active={isNear} />
+        </div>
       ) : (
         <div className={s.site}>
           <LiveSite src={c.href} title={c.name} active={isNear} />
@@ -34,22 +39,14 @@ function Panel({ c }: { c: Community }) {
 const by = (slug: Community["slug"]) => COMMUNITIES.find((c) => c.slug === slug)!;
 
 export default function Communities(_: SceneProps) {
-  const shapers = by("globalshapers");
   return (
     <section id="communities" className={s.communities} aria-labelledby="communities-title">
       <h2 id="communities-title">communities I helped start and grow</h2>
       <div className={s.grid}>
-        {(["cseed", "shapers", "aic"] as const).map((slug) => (
+        {(["cseed", "shapers", "aic", "globalshapers"] as const).map((slug) => (
           <Panel key={slug} c={by(slug)} />
         ))}
       </div>
-      <p className={s.also}>
-        also {shapers.role} with{" "}
-        <a href={shapers.href} target="_blank" rel="noreferrer">
-          {shapers.name}
-        </a>
-        , the World Economic Forum&rsquo;s youth network that Shapers AI grew out of.
-      </p>
     </section>
   );
 }
