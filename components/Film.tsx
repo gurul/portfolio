@@ -1,5 +1,5 @@
 "use client";
-import { Player, type PlayerRef } from "@remotion/player";
+import { Thumbnail } from "@remotion/player";
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { useReducedMotion } from "@/lib/hooks";
 import s from "./film.module.css";
@@ -13,7 +13,8 @@ type Props = {
   name: string;
 };
 
-/** A Remotion film drawn live, exactly as wide as its frame. It starts from the top once most of it is on
+/** A Remotion film drawn live, exactly as wide as its frame, on a clock of its own: Remotion's Player keeps time by
+ *  the browser's audio, which browsers hold back until a click, so silent films would wait for one. It starts from the top once most of it is on
  *  screen, pauses as it leaves, and rewinds when it is gone. Click to pause. */
 export default function Film({ film, length, poster, name }: Props) {
   const ref = useRef<HTMLDivElement>(null);
@@ -21,7 +22,9 @@ export default function Film({ film, length, poster, name }: Props) {
   const [wide, setWide] = useState(0);
   const [choice, setChoice] = useState<boolean | null>(null);
   const still = useReducedMotion();
-  const player = useRef<PlayerRef>(null);
+  const end = length * 2; // drawn at sixty a second
+  const [frame, setFrame] = useState(0);
+  const time = useRef(0);
   const on = choice ?? !still;
   useEffect(() => {
     const el = ref.current!;
@@ -37,27 +40,30 @@ export default function Film({ film, length, poster, name }: Props) {
       else if (seen < 0.3) setActive(false);
       if (!e.isIntersecting) {
         setChoice(null);
-        player.current?.seekTo(still ? poster * 2 : 0);
+        time.current = still ? poster * 2 : 0;
+        setFrame(time.current);
       }
     }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
     io.observe(ref.current!);
     return () => io.disconnect();
   }, [still, poster]);
   useEffect(() => {
-    if (!active || !on) return player.current?.pause();
-    // keep it going: a tab switch, a slow load or the browser itself can stop a film that should be playing
-    const go = () => {
-      if (!document.hidden && player.current && !player.current.isPlaying()) player.current.play();
-    };
-    go();
-    const t = setInterval(go, 400);
-    return () => clearInterval(t);
-  }, [active, on, wide > 0]);
+    if (!active || !on) return;
+    let last = performance.now();
+    let id = requestAnimationFrame(function tick(now) {
+      // after a hidden tab or a hitch, carry on from where it was instead of jumping ahead
+      time.current = (time.current + (Math.min(100, Math.max(0, now - last)) * 60) / 1000) % end;
+      last = now;
+      setFrame(Math.floor(time.current));
+      id = requestAnimationFrame(tick);
+    });
+    return () => cancelAnimationFrame(id);
+  }, [active, on, end]);
   return (
     <div ref={ref} className={s.film}>
       {wide > 0 && (
-        <Player ref={player} component={film} durationInFrames={length * 2} fps={60} compositionWidth={wide} compositionHeight={1000}
-          initialFrame={still ? poster * 2 : 0} loop acknowledgeRemotionLicense style={{ width: "100%", height: "100%" }} />
+        <Thumbnail component={film} frameToDisplay={frame} durationInFrames={end} fps={60} compositionWidth={wide} compositionHeight={1000}
+          style={{ width: "100%", height: "100%" }} />
       )}
       <button type="button" onClick={() => setChoice(!on)} aria-label={`${on ? "pause" : "play"} the ${name} film`}>
         {!on && (
