@@ -1,0 +1,7 @@
+.world { background: #000; color: #fff; }
+.opening { position: relative; height: 100svh; min-height: 520px; }
+.text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(20px, 2.4vw, 32px); padding: clamp(48px, 10vh, 120px) var(--edge) clamp(96px, 18vh, 200px); }
+.text h1 { max-width: 13em; font-size: clamp(31px, 3.7vw, 54px); line-height: 1.08; }
+.text p { max-width: 36em; margin-bottom: 1em; }
+.text a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+@media (max-width: 760px) { .text { grid-template-columns: minmax(0, 1fr); } }

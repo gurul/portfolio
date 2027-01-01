@@ -1,0 +1,7 @@
+.talk { position: absolute; inset: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(44px, 9cqh, 88px); background: #000; color: #fff; border-radius: inherit; container-type: size; cursor: pointer; }
+.talk:focus-visible { outline: 2px solid #fff; outline-offset: -10px; }
+.eyes { width: min(46cqw, 62cqh); transition: transform 0.25s var(--out); }
+.talk:active .eyes { transform: scale(0.94, 0.88); }
+.words { min-height: 2.4em; max-width: 24em; padding-inline: 24px; text-align: center; font-size: clamp(21px, 3.2cqw, 38px); line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
+.words i { visibility: hidden; font-style: normal; }
+@container (max-width: 600px) { .eyes { width: min(70cqw, 62cqh); } .words { font-size: 25px; } }

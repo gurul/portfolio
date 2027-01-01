@@ -1,5 +1,7 @@
 "use client";
 import type { SceneProps } from "@/lib/types";
+import Talk from "./Talk";
+
 export default function Thumb({ active }: SceneProps) {
-  return <div data-active={active}>eve</div>;
+  return <Talk active={active} />;
 }
