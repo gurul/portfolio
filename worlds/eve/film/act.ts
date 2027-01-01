@@ -41,7 +41,10 @@ function play() {
   let seed = 11;
   const face = new FaceMotion(PHONE_EYES, () => (seed = (seed * 16807) % 2147483647) / 2147483647);
   const all: Frame[] = [];
-  const sing = (f: number) => f >= T.beat && f < T.mac - 4;
+  const smooth = (f: number, a: number, b: number) => {
+    const t = Math.min(1, Math.max(0, (f - a) / (b - a)));
+    return t * t * (3 - 2 * t);
+  };
   for (let i = 0; i < LENGTH * 2; i++) {
     const f = i / 2;
     const at = now(FEEL, f);
@@ -50,17 +53,21 @@ function play() {
     const input: Input = { mood: talking ? "speaking" : "idle", level: talking ? Math.max(0, Math.sin(f * 0.5)) : 0, expression: { id: at + 1, label: FEEL[at][1] }, look: { x, y }, still: false };
     face.step(f / 30 - 1 / 120, 1 / 120, input);
     const frame = face.step(f / 30, 1 / 120, input);
-    if (sing(f)) {
-      // two bars of head bobbing, on the beat
+    const sing = smooth(f, T.beat, T.beat + 12) * (1 - smooth(f, T.mac - 18, T.mac));
+    if (sing > 0) {
+      // two bars of head bobbing, on the beat, eased in and out
       const b = ((f - T.beat) / 15) * Math.PI;
-      frame.y -= Math.abs(Math.sin(b)) * 14 - 6;
-      frame.x += Math.sin(b / 2) * 20;
+      frame.y -= (Math.abs(Math.sin(b)) * 14 - 6) * sing;
+      frame.x += Math.sin(b / 2) * 20 * sing;
     }
     // eyes open at the start and close at the end, so the loop is one blink
     const lid = Math.min(f / 9, 1) * Math.min(1, Math.max(0, (T.shut + 14 - f) / 14));
     frame.left = Math.max(0.04, frame.left * lid);
     frame.right = Math.max(0.04, frame.right * lid);
-    if (lid < 1) frame.flat = 0;
+    // sleepy eyes sit low, so they drift back to the middle as they close, where the loop starts
+    const settle = 1 - smooth(f, T.shut, T.shut + 30);
+    frame.flat *= settle;
+    frame.y *= settle;
     all.push(frame);
   }
   return all;
