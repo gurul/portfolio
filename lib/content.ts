@@ -168,6 +168,7 @@ export const AWARDS = [
   { what: "Impact Award", by: "Biola University Startup Competition", for: "storeybox" },
   { what: "Best Use of the Agent", by: "Sentient Labs Hackathon", for: "harborline" },
   { what: "Judge, IA40 Hackathon", by: "Vercel x OpenAI x Madrona", for: "" },
+  { what: "International Editorial Board", by: "The AI Collective", for: "" },
   { what: "H. Watson Scholarship", by: "", for: "" },
 ];
 
