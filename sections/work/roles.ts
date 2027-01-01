@@ -11,7 +11,6 @@ const EXTRA: { short: string; site: string; pic?: string; logo?: string; colour?
   { short: "PwC", site: "pwc.com", logo: "pwc", colour: "#ffffff" },
   { short: "Comma Capital", site: "comma.vc", colour: "#2743ff" },
   { short: "AfterQuery", site: "afterquery.com", pic: "afterquery" },
-  { short: "Era", site: "era.world", pic: "era2" },
   { short: "Era", site: "era.world", pic: "era" },
 ];
 

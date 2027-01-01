@@ -147,8 +147,7 @@ export const WORK = [
   { org: "PwC", role: "Digital Strategy Consultant Extern", when: "Aug 2024 – Oct 2024", stage: "product", what: "Designed and pitched a platform that turns Goodwill Industries of the Southern Piedmont trainee data into employer-facing portfolios." },
   { org: "Comma Capital", role: "Venture Fellow", when: "Jun 2025 – Aug 2025", stage: "product", what: "1 of 30 fellows, mentored by leaders at OpenAI, a16z, Ramp and Kleiner Perkins on early-stage company building." },
   { org: "AfterQuery", role: "Strategic Projects Intern", when: "Jan 2026 – Mar 2026", stage: "evaluation", what: "The IDE-Bench eval dashboard: 15 models, 6K runs, 80 tasks. Plus an intelligent CRM that raised lead conversion 23%." },
-  { org: "Era", role: "Software Engineer Intern", when: "Jun 2026 – Sep 2026", stage: "product", what: "An AI hardware creation platform with self-repairing codegen, firmware and 3D simulation, and a self-updating engineering knowledge base that cut discovery time 45% and integration errors 6%." },
-  { org: "Era", role: "Artificial Intelligence Engineer", when: "Oct 2026 – present", stage: "product", what: "Memory, voice, agent systems, infrastructure, evaluations, connectors and experiences, plus emerging technologies and experimental products." },
+  { org: "Era", role: "Artificial Intelligence Engineer", when: "Jun 2026 – present", stage: "product", what: "Memory, voice, agent systems, infrastructure and evaluations, plus an AI hardware creation platform with self-repairing codegen, firmware and 3D simulation. A self-updating engineering knowledge base cut discovery time 45% and integration errors 6%." },
 ] as const;
 
 export const COMMUNITIES = [

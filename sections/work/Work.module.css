@@ -107,7 +107,7 @@
 
   .track {
     display: grid;
-    height: calc(100svh + 10 * 38svh);
+    height: calc(100svh + 9 * 38svh);
   }
   .stage,
   .roles {
@@ -138,7 +138,7 @@
   }
   .line ol {
     display: grid;
-    grid-template-columns: repeat(10, 1fr);
+    grid-template-columns: repeat(9, 1fr);
     width: auto;
     padding: 0;
   }
