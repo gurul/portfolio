@@ -59,9 +59,7 @@ export default async function About() {
         </dl>
       </div>
       <footer className={s.foot}>
-        <p>
-          <a href={`mailto:${PERSON.email}`}>say hello</a>
-        </p>
+        <p>say hello</p>
         <ul className={s.hello}>
           <li><a href={`mailto:${PERSON.email}`}>{PERSON.email}</a></li>
           <li><Out me href={LINKS.instagram}>@gurulingamallu</Out></li>

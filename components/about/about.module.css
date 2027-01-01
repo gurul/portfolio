@@ -18,8 +18,7 @@
 .facts dd span { display: block; font-size: 15px; color: #c9b3a2; }
 
 /* the way out: walking into the School of Athens */
-.foot > p { padding: 0 var(--edge) var(--s4); font-size: clamp(56px, 12vw, 190px); font-weight: 500; letter-spacing: -0.06em; line-height: 1; }
-.foot > p a { text-decoration-thickness: 0.035em; text-underline-offset: 0.12em; }
+.foot > p { padding: 0 var(--edge) var(--s4); font-size: clamp(56px, 12vw, 190px); font-weight: 500; letter-spacing: -0.06em; line-height: 1; text-indent: -0.024em; }
 .hello { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: 0; padding: 0 var(--edge) var(--s6); list-style: none; font-size: clamp(21px, 2.4vw, 36px); letter-spacing: -0.02em; line-height: 1.3; }
 .walk { position: relative; height: 190svh; }
 .walk picture { position: sticky; top: 0; display: block; height: 100svh; overflow: hidden; }
