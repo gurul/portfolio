@@ -11,7 +11,6 @@ export default function Hero() {
       </div>
       <figure className={s.photo}>
         <img src="/media/hero/cherry-blossoms.webp" alt="Pink cherry blossoms in front of brick gothic halls under a clear blue sky" width={2044} height={997} fetchPriority="high" />
-        <figcaption>University of Washington</figcaption>
       </figure>
     </section>
   );
