@@ -1,4 +1,4 @@
-import Orbit from "./Orbit";
+import Row from "./Row";
 import s from "./hero.module.css";
 
 export default function Hero() {
@@ -10,7 +10,7 @@ export default function Hero() {
         </h1>
         <p>AI Engineer at Era.</p>
       </div>
-      <Orbit />
+      <Row />
     </section>
   );
 }

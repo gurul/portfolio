@@ -1,18 +1,22 @@
-.hero { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; padding-top: calc(72px + var(--s4)); overflow: clip; }
+.hero { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; padding-top: calc(72px + var(--s4)); overflow: clip; }
 .intro { padding-inline: var(--edge); }
 .intro h1 { max-width: 20.500em; font-size: var(--h2); line-height: 1.08; letter-spacing: -0.038em; }
 .intro p { margin-top: 21px; max-width: 44em; color: var(--mute); }
-.orbitWrap { --w: clamp(132px, min(17vw, 25svh), 230px); --rx: clamp(150px, 41vw, 640px); --ry: clamp(76px, 16svh, 170px); position: relative; display: grid; grid-template-rows: 1fr auto; min-height: calc(var(--w) * 1.25 + var(--ry) + 64px); }
-.orbit { position: relative; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
-.orbit:active { cursor: grabbing; }
-.card { position: absolute; left: 50%; top: 50%; width: var(--w); aspect-ratio: 4 / 5; border-radius: calc(var(--w) * 0.075); overflow: hidden; will-change: transform; -webkit-user-drag: none; }
-.card:focus-visible { outline-offset: 5px; border-radius: calc(var(--w) * 0.075); }
-.veil { position: absolute; inset: 0; background: var(--paper); pointer-events: none; }
-.caption { display: flex; justify-content: center; align-items: center; gap: 4px; padding-bottom: var(--s3); text-align: center; }
-.caption a { min-width: min(64vw, 390px); text-decoration: none; }
-.caption a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
-.caption strong { font-weight: 600; }
-.caption span { color: var(--mute); }
-.caption button { width: 44px; height: 44px; border-radius: 50%; font-size: 19px; }
-.caption button:hover { background: #f1f1f2; }
-@media (max-width: 600px) { .caption span { display: block; font-size: 15px; } }
+/* one flat row, edge to edge: slices of every card, and one open at its full 4 by 5 */
+.row { --h: clamp(300px, 52svh, 560px); align-self: end; display: flex; gap: var(--s1); padding: var(--s5) var(--edge) var(--s4); }
+.row li { flex: 1 1 0; min-width: 0; transition: flex-basis 0.55s var(--out), flex-grow 0.55s var(--out); }
+.row li[data-open="true"] { flex: 0 0 calc(var(--h) * 0.8); }
+.row a { display: block; text-decoration: none; }
+.card { position: relative; display: block; height: var(--h); border-radius: var(--radius); overflow: hidden; }
+.card > svg { position: absolute; top: 0; left: 50%; width: calc(var(--h) * 0.8); height: var(--h); max-width: none; translate: -50% 0; }
+.name { display: block; width: max-content; margin-top: var(--s2); color: var(--mute); opacity: 0; }
+.name strong { color: var(--ink); font-weight: 600; }
+.row li[data-open="true"] .name { opacity: 1; transition: opacity 0.3s 0.15s; }
+/* the last few open against the right edge, so their names end there too */
+.row li:nth-last-child(-n + 3) .name { position: relative; left: 100%; translate: -100% 0; }
+@media (max-width: 860px) {
+  .row { --h: min(44svh, 380px); gap: var(--s2); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); scrollbar-width: none; }
+  .row li, .row li[data-open="true"] { flex: 0 0 calc(var(--h) * 0.8); scroll-snap-align: start; }
+  .row li .name, .row li:nth-last-child(-n + 3) .name { position: static; translate: none; width: auto; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .row li { transition: none; } }
