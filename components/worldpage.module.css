@@ -1,8 +1,8 @@
-.next { display: flex; justify-content: space-between; align-items: center; gap: 24px 40px; padding: clamp(40px, 8vh, 80px) var(--edge); background: var(--paper); color: var(--ink); font-family: var(--sans); }
-.next > a:first-child { display: flex; align-items: center; gap: clamp(20px, 2.400vw, 36px); text-decoration: none; }
+.next { display: flex; justify-content: space-between; align-items: center; gap: var(--s4) var(--s5); padding: var(--s6) var(--edge); background: var(--paper); color: var(--ink); font-family: var(--sans); }
+.next > a:first-child { display: flex; align-items: center; gap: var(--s4); text-decoration: none; }
 .mark { flex: none; width: clamp(92px, 11vw, 148px); aspect-ratio: 4 / 5; border-radius: 12px; overflow: hidden; transition: transform 0.5s var(--out); }
 .next > a:first-child:hover .mark { transform: translateY(-6px) rotate(-2deg); }
 .label { display: grid; color: var(--mute); }
-.label strong { font-size: clamp(31px, 4vw, 54px); font-weight: 500; letter-spacing: -0.038em; line-height: 1.100; color: var(--ink); }
+.label strong { font-size: var(--h2); font-weight: 500; letter-spacing: -0.038em; line-height: 1.100; color: var(--ink); }
 .all { flex: none; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 @media (max-width: 600px) { .next { flex-direction: column; align-items: flex-start; } }

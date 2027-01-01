@@ -1,14 +1,37 @@
-.about { position: relative; isolation: isolate; overflow: hidden; background: var(--night); color: #eef5f2; padding-top: clamp(104px, 18vh, 200px); }
-.body { padding-inline: var(--edge); }
-.about a { text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: rgb(238 245 242 / 0.45); transition: text-decoration-color 0.2s; }
-.about a:hover { text-decoration-color: currentColor; }
-.about :focus-visible { outline-color: #fff; }
-.body h2 { max-width: 17em; font-size: clamp(31px, 3.700vw, 54px); line-height: 1.080; }
-.prose { max-width: 35em; margin-top: 32px; font-size: 19px; display: grid; gap: 18px; color: #d3e2dc; }
-.facts { display: grid; grid-template-columns: 1.15fr 1.15fr 0.8fr; gap: 48px clamp(28px, 4vw, 72px); margin-top: clamp(88px, 16vh, 168px); }
-.facts dt { margin-bottom: 16px; font-size: 21px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; }
-.facts dd { padding: 12px 0; border-top: 1px solid rgb(238 245 242 / 0.16); }
-.facts dd span { display: block; font-size: 15px; color: #9db8ae; }
-.foot { margin-top: clamp(56px, 10vh, 112px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding: 24px var(--edge) 32px; font-size: 15px; color: #9db8ae; }
-.foot a { color: #eef5f2; }
-@media (max-width: 860px) { .facts { grid-template-columns: minmax(0, 1fr); } }
+/* lapis and gold, after the paintings Leonardo grew up around */
+.about { --gold: #f6cd74; position: relative; background: #1a2d84; color: #fff6e2; }
+.about a { text-decoration-thickness: 1px; text-underline-offset: 0.18em; text-decoration-color: var(--gold); transition: color 0.2s; }
+.about a:hover { color: var(--gold); }
+.about :focus-visible { outline-color: var(--gold); }
+
+/* the text and the drawing share the width in the golden ratio */
+.body { display: grid; grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); column-gap: var(--s5); padding: var(--s6) var(--edge); }
+.body > * { grid-column: 1; }
+.body h2 { max-width: 15em; font-size: var(--h2); line-height: 1.08; }
+.prose { display: grid; align-content: start; gap: var(--s3); max-width: 33em; margin-top: var(--s5); font-size: 21px; line-height: 1.45; color: #dfe3fb; }
+.body .man { grid-column: 2; grid-row: 1 / span 2; align-self: start; width: 100%; height: auto; }
+.body .facts { grid-column: 1 / -1; display: grid; grid-template-columns: inherit; grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); column-gap: var(--s5); row-gap: var(--s6); margin-top: var(--s6); }
+.facts dt { margin-bottom: var(--s2); font-size: 21px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; }
+.facts dd { padding: var(--s2) 0; border-top: 1px solid rgb(246 205 116 / 0.4); }
+.facts dd span { display: block; font-size: 15px; color: #b9c2f2; }
+
+/* the way out: walking into the School of Athens */
+.foot > p { padding: 0 var(--edge) var(--s6); font-size: clamp(56px, 12vw, 190px); font-weight: 500; letter-spacing: -0.06em; line-height: 1; }
+.foot > p a { text-decoration-thickness: 0.035em; text-underline-offset: 0.12em; }
+.walk { position: relative; height: 190svh; }
+.walk picture { position: sticky; top: 0; display: block; height: 100svh; overflow: hidden; }
+.walk img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transform-origin: 50.3% 84%; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .walk { view-timeline: --walk; }
+    .walk img { animation: into linear both; animation-timeline: --walk; animation-range: entry 30% exit 0%; }
+  }
+}
+@keyframes into { from { transform: scale(1.02); } to { transform: scale(2.35); } }
+@media (prefers-reduced-motion: reduce) { .walk { height: 100svh; } }
+@supports not (animation-timeline: view()) { .walk { height: 100svh; } }
+@media (max-width: 860px) {
+  .body, .body .facts { grid-template-columns: minmax(0, 1fr); }
+  .body .man { grid-column: 1; grid-row: auto; margin-top: var(--s5); }
+  .walk { height: 160svh; }
+}

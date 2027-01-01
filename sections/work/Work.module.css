@@ -7,53 +7,29 @@
 
 .head {
   display: grid;
-  gap: 28px;
-  padding: clamp(80px, 13vh, 136px) var(--edge) clamp(24px, 4vh, 40px);
+  gap: var(--s4);
+  padding: var(--s7) var(--edge) var(--s5);
 }
-.head h2 {
-  font-size: clamp(34px, 4vw, 54px);
-}
-.intro {
-  max-width: 30em;
-  align-self: end;
-}
-.school {
-  margin-top: 0.8em;
-  color: var(--mute);
-}
+.head h2 { font-size: var(--h2); line-height: 1.08; }
+.intro { max-width: 30em; align-self: end; }
 
-/* phone and tablet: the picture stays put, the words scroll beneath it */
+/* phone and tablet: the dots stay put, the words scroll beneath them */
 .stage {
-  --pinned: 0;
   position: sticky;
   top: 0;
   z-index: 1;
   background: var(--paper);
 }
-/* each newer picture sits under the next; the next one wipes up over it, and back down */
-.pics {
-  position: relative;
-  height: 42svh;
-  overflow: hidden;
-  background: #5b3fe0;
-}
-.pic {
-  position: absolute;
-  inset: 0;
-  clip-path: inset(100% 0 0);
-  transition: clip-path 0.7s cubic-bezier(0.76, 0, 0.18, 1);
-}
-.pic[data-in="true"] { clip-path: inset(0); }
-.pic img {
+.dots {
+  --pinned: 0;
+  --pt: 64px;
+  --pr: 16px;
+  --pb: 14px;
+  --pl: 16px;
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: translateY(-9%) scale(1.22);
-  transition: transform 1.1s cubic-bezier(0.2, 0.9, 0.25, 1);
+  height: 42svh;
 }
-.pic[data-in="false"] img { transform: translateY(9%) scale(1.22); }
-.pic[data-on="true"] img { transform: none; }
 
 .line {
   overflow-x: auto;
@@ -99,10 +75,10 @@
 .name { display: block; font-weight: 500; }
 .since { display: block; font-size: 13px; }
 
-.roles { padding: 0 var(--edge) 72px; }
+.roles { padding: 0 var(--edge); }
 .roles li {
   min-height: 62svh;
-  padding-top: 40px;
+  padding-top: var(--s5);
   opacity: 0.22;
   transition: opacity 0.5s;
 }
@@ -113,17 +89,17 @@
   line-height: 1.04;
 }
 .role {
-  margin-top: 16px;
-  font-size: 20px;
+  margin-top: var(--s2);
+  font-size: 21px;
   font-weight: 500;
   line-height: 1.25;
   letter-spacing: -0.015em;
 }
 .when { margin-top: 2px; color: var(--mute); }
-.what { max-width: 32em; margin-top: 16px; }
+.what { max-width: 32em; margin-top: var(--s2); }
 
 @media (min-width: 900px) and (min-height: 560px) {
-  .head { grid-template-columns: 1fr minmax(300px, 30%); }
+  .head { grid-template-columns: 1.618fr 1fr; column-gap: var(--s5); }
 
   .track {
     display: grid;
@@ -137,15 +113,19 @@
     height: 100svh;
   }
   .stage {
-    --pinned: 1;
     --foot: 92px;
     z-index: 0;
   }
-  .pics {
+  .dots {
+    --pinned: 1;
+    --pt: 84px;
+    --pr: 56px;
+    --pb: 64px;
+    --pl: 40px;
     position: absolute;
     top: 0;
     right: 0;
-    width: 58%;
+    width: 61.8%; /* the dots and the words, in the golden ratio */
     height: calc(100% - var(--foot));
   }
   .line {
@@ -177,9 +157,9 @@
   }
   .roles li {
     position: absolute;
-    top: 21svh;
+    top: 23.6svh;
     left: var(--edge);
-    width: min(33vw, 560px);
+    width: calc(38.2vw - var(--edge) - var(--s5));
     min-height: 0;
     padding: 0;
     opacity: 0;
@@ -192,22 +172,18 @@
     pointer-events: auto;
     transition: opacity 0.6s 0.16s var(--out), transform 0.9s 0.16s var(--out);
   }
-  .roles h3 { font-size: clamp(32px, 3vw, 44px); }
-  .role { margin-top: 20px; }
-  .what { margin-top: 20px; font-size: 18px; }
+  .roles h3 { font-size: clamp(34px, 3vw, 44px); }
+  .role, .what { margin-top: 21px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pic, .pic img { transition: none; }
-}
-/* without scripts: no pictures, just the list, set in two columns */
-@media (scripting: none) {
+/* without motion, or without scripts: no drawings, just the list, set in two columns */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
   .track { display: block; height: auto; }
   .stage { display: none; }
   .roles {
     position: static;
     height: auto;
-    padding: 0 var(--edge) clamp(72px, 12vh, 140px);
+    padding: 0 var(--edge);
     pointer-events: auto;
   }
   .roles li,
@@ -225,7 +201,7 @@
   .role { margin-top: 10px; }
   .what { margin-top: 12px; }
 }
-@media (min-width: 900px) and (scripting: none) {
+@media (min-width: 900px) and (prefers-reduced-motion: reduce), (min-width: 900px) and (scripting: none) {
   .roles li,
   .roles li[data-on="true"] {
     display: grid;

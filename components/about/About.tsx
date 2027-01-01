@@ -1,4 +1,4 @@
-import { AWARDS, EDUCATION, LINKS, PERSON, RESEARCH } from "@/lib/content";
+import { AWARDS, LINKS, PERSON, RESEARCH } from "@/lib/content";
 import { yearContributions } from "@/lib/github";
 import s from "./about.module.css";
 
@@ -13,6 +13,7 @@ export default async function About() {
   return (
     <section id="about" className={s.about} aria-labelledby="about-title">
       <div className={s.body}>
+        <img className={s.man} src="/media/about/vitruvian.webp" width={1200} height={1315} loading="lazy" alt="Leonardo's Vitruvian Man, drawn in gold" />
         <h2 id="about-title">
           My name is <Out href={LINKS.instagram}>{PERSON.fullName}</Out>, or Guru (<span lang="te">{PERSON.native}</span>) for short.
         </h2>
@@ -55,21 +56,18 @@ export default async function About() {
               </dd>
             ))}
           </div>
-          <div>
-            <dt>education</dt>
-            <dd>
-              {EDUCATION.degree}
-              <span>
-                {EDUCATION.school}, {EDUCATION.when}
-              </span>
-            </dd>
-          </div>
         </dl>
       </div>
       <footer className={s.foot}>
         <p>
-          <Out me href={LINKS.linkedin}>say hello on LinkedIn</Out>
+          <Out me href={LINKS.linkedin}>say hello</Out>
         </p>
+        <div className={s.walk}>
+          <picture>
+            <source media="(max-aspect-ratio: 1)" srcSet="/media/about/athens-tall.webp" />
+            <img src="/media/about/athens.webp" width={3000} height={1657} loading="lazy" alt="Raphael's fresco The School of Athens. Plato, at its centre, is said to have Leonardo da Vinci's face." />
+          </picture>
+        </div>
       </footer>
     </section>
   );

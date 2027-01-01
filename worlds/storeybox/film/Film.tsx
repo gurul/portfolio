@@ -54,7 +54,7 @@ export default function Film() {
   const open = go(f, T.open, T.open + 24, Easing.bezier(0.75, 0, 0.1, 1));
   const name = go(f, T.name, T.name + 16, ease);
   const gone = go(f, LENGTH - 22, LENGTH - 6, ease);
-  const big = narrow ? 138 : Math.min(210, w * 0.116);
+  const big = narrow ? 138 : Math.min(200, w * 0.106);
 
   return (
     <AbsoluteFill style={{ background: f < T.print ? "#0b0b0b" : BONE, overflow: "hidden", letterSpacing: "-0.055em", fontWeight: 500 }}>

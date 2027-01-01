@@ -1,25 +1,41 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { EDUCATION } from "@/lib/content";
-import { clamp, useFrame } from "@/lib/hooks";
+import { clamp, useFrame, useReducedMotion } from "@/lib/hooks";
 import type { SceneProps } from "@/lib/types";
+import { Field } from "./field";
 import { LAST, ROLES } from "./roles";
 import s from "./Work.module.css";
 
 export default function Work({ active }: SceneProps) {
+  const reduced = useReducedMotion();
   const [index, setIndex] = useState(0);
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
   const list = useRef<HTMLOListElement>(null);
   const line = useRef<HTMLElement>(null);
   const fill = useRef<HTMLLIElement>(null);
+  const field = useRef<Field | null>(null);
+  const shown = useRef(-1);
   const pinned = useRef(false);
-  // a jump that has to travel names its destination up front, so the line skips the stops between
+  // a jump that has to travel names its destination up front, so the dots skip the stops between
   const jump = useRef<{ to: number; until: number } | null>(null);
 
   useEffect(() => {
-    const el = stage.current!;
-    const ro = new ResizeObserver(() => (pinned.current = getComputedStyle(el).getPropertyValue("--pinned").trim() === "1"));
+    const el = canvas.current!;
+    const f = new Field(el);
+    field.current = f;
+    const size = () => {
+      const { clientWidth: w, clientHeight: h } = el;
+      if (!w || !h) return;
+      const css = getComputedStyle(el);
+      pinned.current = css.getPropertyValue("--pinned").trim() === "1";
+      const pad = (side: string) => parseFloat(css.getPropertyValue(`--${side}`)) || 0;
+      const x = pad("pl");
+      const y = pad("pt");
+      f.layout(w, h, { x, y, w: w - x - pad("pr"), h: h - y - pad("pb") });
+    };
+    const ro = new ResizeObserver(size);
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -28,30 +44,36 @@ export default function Work({ active }: SceneProps) {
   const locate = useCallback(() => {
     const t = track.current!.getBoundingClientRect();
     const view = stage.current!.getBoundingClientRect();
-    if (pinned.current) return clamp(-t.top / (t.height - view.height)) * ROLES.length;
+    if (pinned.current) return { top: view.top, at: clamp(-t.top / (t.height - view.height)) * ROLES.length };
     const mark = Math.max(view.bottom, 0) + (window.innerHeight - view.bottom) * 0.42;
     let at = 0;
     for (const [i, li] of [...list.current!.children].entries()) {
       const r = li.getBoundingClientRect();
       if (r.top <= mark) at = i + clamp((mark - r.top) / r.height, 0, 0.999);
     }
-    return at;
+    return { top: view.top, at };
   }, []);
 
-  useFrame((now) => {
+  useFrame((now, dt) => {
     if (!track.current || !stage.current || !fill.current) return; // leaving the page
-    const at = locate();
+    const { top, at } = locate();
     let to = Math.min(LAST, Math.floor(at));
     if (jump.current) {
       if (now > jump.current.until || to === jump.current.to) jump.current = null;
       else to = jump.current.to;
+    }
+    const drawn = top > window.innerHeight * 0.62 ? -1 : to;
+    if (drawn !== shown.current) {
+      field.current?.show(drawn, drawn > shown.current ? 1 : -1);
+      shown.current = drawn;
     }
     if (to !== index) setIndex(to);
     // stops differ in width on a phone, so measure the line to where the current one sits
     const bar = fill.current!;
     const stop = bar.parentElement!.children[to] as HTMLElement;
     bar.style.transform = `scaleX(${(stop.offsetLeft + stop.offsetWidth * clamp(at - to)) / bar.offsetWidth})`;
-  }, active);
+    field.current?.step(dt);
+  }, active && !reduced);
 
   // on a phone the timeline is wider than the screen: keep the current job in the middle
   useEffect(() => {
@@ -68,7 +90,7 @@ export default function Work({ active }: SceneProps) {
       : list.current!.children[i].getBoundingClientRect().top - view.height;
     const held = t.top <= 1 && t.bottom >= view.height;
     if (!held) jump.current = { to: i, until: performance.now() / 1000 + 1.6 };
-    // while the stage is pinned an instant scroll is invisible, so only the picture changes
+    // while the stage is pinned an instant scroll is invisible, so the dots do the travelling
     window.scrollBy({ top: by, behavior: held ? "instant" : "smooth" });
   };
 
@@ -76,23 +98,12 @@ export default function Work({ active }: SceneProps) {
     <section id="work" className={s.work} aria-labelledby="work-title">
       <header className={s.head}>
         <h2 id="work-title">from research to product</h2>
-        <div className={s.intro}>
-          <p>my work experience, from foundational research to product building and engineering.</p>
-          <p className={s.school}>
-            {EDUCATION.school}, {EDUCATION.degree}, {EDUCATION.when}
-          </p>
-        </div>
+        <p className={s.intro}>my work experience, from foundational research to product building and engineering.</p>
       </header>
 
       <div ref={track} className={s.track}>
         <div ref={stage} className={s.stage}>
-          <div className={s.pics} aria-hidden="true">
-            {ROLES.map((job, i) => (
-              <div key={job.pic} className={s.pic} data-in={i <= index} data-on={i === index}>
-                <img src={`/media/work/${job.pic}.webp`} width={1400} height={1300} loading="lazy" alt="" />
-              </div>
-            ))}
-          </div>
+          <canvas ref={canvas} className={s.dots} aria-hidden="true" />
           <nav ref={line} className={s.line} aria-label="jump to a job">
             <ol>
               {ROLES.map((job, i) => (
