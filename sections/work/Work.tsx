@@ -87,9 +87,7 @@ export default function Work({ active }: SceneProps) {
                   <span>{job.site}</span>
                   <span>open</span>
                 </span>
-                <span className={s.view} style={{ background: job.colour }}>
-                  {job.pic ? <img src={`/media/work/${job.pic}.webp`} width={1920} height={1440} alt="" loading="lazy" /> : job.logo ? <img className={s.logo} src={`/media/work/${job.logo}.svg`} alt="" loading="lazy" /> : <span className={s.name2}>{job.short}</span>}
-                </span>
+                <img src={`/media/work/${job.pic}.webp`} width={1920} height={1440} alt="" loading="lazy" />
               </a>
             ))}
           </div>

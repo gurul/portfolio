@@ -28,11 +28,9 @@
 .bar { display: flex; justify-content: space-between; align-items: center; padding-inline: 18px; border-bottom: 1px solid var(--line); color: var(--mute); font-size: 15px; }
 .bar span:last-child { color: var(--ink); }
 .pic:hover .bar span:last-child { text-decoration: underline; text-underline-offset: 0.2em; }
-.view { display: grid; place-items: center; min-height: 0; overflow: hidden; color: #fff; }
-.pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: scale 0.6s var(--out); }
+.pic img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 0; transition: scale 0.6s var(--out); }
 .pic:hover img { scale: 1.02; }
-.pic .logo { width: 46%; height: auto; }
-.name2 { font-size: clamp(44px, 7vw, 110px); font-weight: 500; letter-spacing: -0.055em; line-height: 1; }
+.bar { position: relative; z-index: 1; background: var(--paper); }
 .roles h3 a { text-decoration: none; }
 .roles h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
 
