@@ -1,4 +1,4 @@
-import Row from "./Row";
+import Touch from "./Touch";
 import s from "./hero.module.css";
 
 export default function Hero() {
@@ -10,7 +10,7 @@ export default function Hero() {
         </h1>
         <p>AI Engineer at Era.</p>
       </div>
-      <Row />
+      <Touch />
     </section>
   );
 }

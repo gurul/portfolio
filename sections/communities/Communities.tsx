@@ -13,10 +13,22 @@ function Panel({ c }: { c: Community }) {
   return (
     <article ref={near}>
       <div className={s.panel}>
-        {c.slug === "cseed" ? (
-          <img src="/media/communities/cseed.webp" width={1600} height={1026} loading="lazy" alt="About thirty cseed members in a classroom, smiling and making a C shape with their hands" />
-        ) : c.slug === "globalshapers" ? (
-          <Globe active={isNear} />
+        {c.slug === "globalshapers" || c.slug === "cseed" ? (
+          <div className={s.frame}>
+            <a className={s.bar} href={c.href} target="_blank" rel="noreferrer">
+              <span>{new URL(c.href).host.replace(/^www\./, "")}</span>
+              <span>
+                open<span className="sr"> {c.name} in a new tab</span>
+              </span>
+            </a>
+            <div className={s.view}>
+              {c.slug === "globalshapers" ? (
+                <Globe active={isNear} />
+              ) : (
+                <img src="/media/communities/cseed.webp" width={1600} height={1026} loading="lazy" alt="About thirty cseed members in a classroom, smiling and making a C shape with their hands" />
+              )}
+            </div>
+          </div>
         ) : (
           <LiveSite src={c.href} title={c.name} active={isNear} />
         )}

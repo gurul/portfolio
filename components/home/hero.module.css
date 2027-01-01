@@ -2,21 +2,10 @@
 .intro { padding-inline: var(--edge); }
 .intro h1 { max-width: 20.500em; font-size: var(--h2); line-height: 1.08; letter-spacing: -0.038em; }
 .intro p { margin-top: 21px; max-width: 44em; color: var(--mute); }
-/* one flat row, edge to edge: slices of every card, and one open at its full 4 by 5 */
-.row { --h: clamp(300px, 52svh, 560px); align-self: end; display: flex; gap: var(--s1); padding: var(--s5) var(--edge) var(--s4); }
-.row li { flex: 1 1 0; min-width: 0; transition: flex-basis 0.55s var(--out), flex-grow 0.55s var(--out); }
-.row li[data-open="true"] { flex: 0 0 calc(var(--h) * 0.8); }
-.row a { display: block; text-decoration: none; }
-.card { position: relative; display: block; height: var(--h); border-radius: var(--radius); overflow: hidden; }
-.card > svg { position: absolute; top: 0; left: 50%; width: calc(var(--h) * 0.8); height: var(--h); max-width: none; translate: -50% 0; }
-.name { display: block; width: max-content; margin-top: var(--s2); color: var(--mute); opacity: 0; }
-.name strong { color: var(--ink); font-weight: 600; }
-.row li[data-open="true"] .name { opacity: 1; transition: opacity 0.3s 0.15s; }
-/* the last few open against the right edge, so their names end there too */
-.row li:nth-last-child(-n + 3) .name { position: relative; left: 100%; translate: -100% 0; }
-@media (max-width: 860px) {
-  .row { --h: min(44svh, 380px); gap: var(--s2); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); scrollbar-width: none; }
-  .row li, .row li[data-open="true"] { flex: 0 0 calc(var(--h) * 0.8); scroll-snap-align: start; }
-  .row li .name, .row li:nth-last-child(-n + 3) .name { position: static; translate: none; width: auto; opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) { .row li { transition: none; } }
+/* The fresco and the arm share one line: the fingertip and the jaws both sit 52.8% down. */
+.touch { --h: clamp(260px, max(52svh, 27vw), min(33vw, 476px)); --seam: 61.8%; position: relative; align-self: end; height: var(--h); margin: var(--s5) var(--edge) var(--s4); border-radius: var(--radius); background: #1a2d84; overflow: hidden; }
+.adam { position: absolute; inset: 0 auto 0 0; width: var(--seam); overflow: hidden; }
+.adam img { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: none; }
+.touch canvas { position: absolute; top: 0; left: calc(var(--seam) - var(--h) * 0.145); height: 100%; width: auto; opacity: 0; transition: opacity 0.3s; }
+.touch canvas[data-ready="true"] { opacity: 1; }
+@media (max-width: 600px) { .touch { --h: 300px; --seam: 50%; } }
