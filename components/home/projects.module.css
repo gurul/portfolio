@@ -6,7 +6,6 @@
 .lead h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
 .lead header p { max-width: 21em; font-size: 19px; line-height: 1.35; }
 .stage { position: relative; border-radius: var(--radius); isolation: isolate; }
-.eve { height: clamp(520px, 80svh, 820px); overflow: hidden; }
 .more { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px clamp(14px, 1.6vw, 22px); }
 .more li { scroll-margin-top: 88px; }
 @media (max-width: 860px) {

@@ -1,7 +1,8 @@
 "use client";
-import type { SceneProps } from "@/lib/types";
-import Talk from "./Talk";
+import Player from "@/components/Film";
+import Film, { LENGTH } from "./film/Film";
 
-export default function Thumb({ active }: SceneProps) {
-  return <Talk active={active} />;
+/** A day with eve. */
+export default function Thumb() {
+  return <Player film={Film} length={LENGTH} poster={50} name="eve" />;
 }

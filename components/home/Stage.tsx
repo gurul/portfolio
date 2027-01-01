@@ -31,7 +31,7 @@ export default function Stage({ project: p }: { project: Project }) {
         </h3>
         <p>{LINES[p.slug]}</p>
       </header>
-      <div ref={box} className={`${s.stage} ${s[p.slug] ?? ""}`}>
+      <div ref={box} className={s.stage}>
         {load && <Thumb active={active} />}
       </div>
     </article>

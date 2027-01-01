@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { ease, go, out } from "@/lib/film";
 import Flowers from "./Flowers";
 import Hand, { TIP } from "./Hand";
 
@@ -12,9 +13,6 @@ const BLUE = "#4353ff";
 const QUESTION = "how do I send this as a gift?";
 const NOTE = "happy birthday mom";
 
-const ease = Easing.bezier(0.65, 0, 0.2, 1);
-const out = Easing.bezier(0.16, 1, 0.3, 1);
-const go = (f: number, a: number, b: number, e = out) => interpolate(f, [a, b], [0, 1], { easing: e, extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 /** Follows a list of [frame, ...values], easing from each one to the next over `take` frames. */
 function track(f: number, keys: number[][], take: number) {
   let at = keys[0].slice(1);
@@ -30,9 +28,9 @@ const T = { ask: 22, sent: 88, gift: 118, on: 186, write: 218, type: 250, send: 
 type Box = { x: number; y: number; w: number; h: number };
 
 export default function Film() {
-  const f = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
-  const pop = (at: number, damping = 13) => (f < at ? 0 : spring({ frame: f - at, fps, config: { damping, stiffness: 170, mass: 0.8 } }));
+  const f = useCurrentFrame() / 2;
+  const { width, height } = useVideoConfig();
+  const pop = (at: number, damping = 13) => (f < at ? 0 : spring({ frame: f - at, fps: 30, config: { damping, stiffness: 170, mass: 0.8 } }));
 
   const narrow = width < height * 1.2;
   const W = narrow ? 1600 : Math.max(1600, (width / height) * H);

@@ -39,8 +39,6 @@ class Spring {
   }
 }
 
-const pick = (a: number, b: number) => a + (b - a) * Math.random();
-
 export class FaceMotion {
   private s = {
     x: new Spring(), y: new Spring(), open: new Spring(1), wide: new Spring(1),
@@ -60,10 +58,12 @@ export class FaceMotion {
   private winkAt = -10;
   private marks: Mark[] = [];
 
-  constructor(private geometry: Geometry) {}
+  /** `random` can be seeded, so a film draws the same face every time. */
+  constructor(private geometry: Geometry, private random: () => number = Math.random) {}
 
   step(now: number, dt: number, { mood, level, expression, look, still }: Input): Frame {
     const s = this.s;
+    const pick = (a: number, b: number) => a + (b - a) * this.random();
     const px = this.geometry.h / 96;
     const form = shape(expression?.label ?? null);
     if (this.nextBlink < 0) {
@@ -85,10 +85,10 @@ export class FaceMotion {
     else if (look && mood === "idle") this.target = look;
     else if (now >= this.nextGlance) {
       if (mood === "thinking") {
-        this.target = { x: 18 + 14 * Math.random(), y: -14 - 8 * Math.random() };
+        this.target = { x: 18 + 14 * this.random(), y: -14 - 8 * this.random() };
         this.nextGlance = now + pick(0.3, 0.7);
       } else {
-        if (mood === "idle") this.target = Math.random() < 0.35 ? { x: 0, y: 0 } : { x: pick(-20, 20), y: pick(-10, 6) };
+        if (mood === "idle") this.target = this.random() < 0.35 ? { x: 0, y: 0 } : { x: pick(-20, 20), y: pick(-10, 6) };
         this.nextGlance = now + pick(1.4, 3.8);
       }
     }
