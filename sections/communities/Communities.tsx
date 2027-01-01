@@ -13,7 +13,7 @@ function Panel({ c }: { c: Community }) {
   return (
     <article ref={near}>
       <div className={s.panel}>
-        {c.slug === "globalshapers" || c.slug === "cseed" ? (
+        {c.slug !== "shapers" ? (
           <div className={s.frame}>
             <a className={s.bar} href={c.href} target="_blank" rel="noreferrer">
               <span>{new URL(c.href).host.replace(/^www\./, "")}</span>
@@ -24,6 +24,8 @@ function Panel({ c }: { c: Community }) {
             <div className={s.view}>
               {c.slug === "globalshapers" ? (
                 <Globe active={isNear} />
+              ) : c.slug === "aic" ? (
+                <img className={s.page} src="/media/communities/aic.webp" width={1920} height={1062} loading="lazy" alt="The AI Collective Seattle site: How We Gather, over four photos of its events" />
               ) : (
                 <img src="/media/communities/cseed.webp" width={1600} height={1026} loading="lazy" alt="About thirty cseed members in a classroom, smiling and making a C shape with their hands" />
               )}

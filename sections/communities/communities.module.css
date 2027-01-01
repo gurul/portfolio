@@ -15,3 +15,5 @@
 .grid article > p { margin-top: 8px; max-width: 35em; }
 @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) { .panel { aspect-ratio: 1; } .panel:has(img) { aspect-ratio: 1600 / 1026; } }
+/* a whole page, its own near-black carrying on below it */
+.view .page { object-fit: contain; object-position: top; background: #0c0b0a; }
