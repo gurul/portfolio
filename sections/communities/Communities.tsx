@@ -1,5 +1,4 @@
 "use client";
-import LiveSite from "@/components/LiveSite";
 import { COMMUNITIES } from "@/lib/content";
 import { useInView } from "@/lib/hooks";
 import type { SceneProps } from "@/lib/types";
@@ -13,27 +12,25 @@ function Panel({ c }: { c: Community }) {
   return (
     <article ref={near}>
       <div className={s.panel}>
-        {c.slug !== "shapers" ? (
-          <div className={s.frame}>
-            <a className={s.bar} href={c.href} target="_blank" rel="noreferrer">
-              <span>{new URL(c.href).host.replace(/^www\./, "")}</span>
-              <span>
-                open<span className="sr"> {c.name} in a new tab</span>
-              </span>
-            </a>
-            <div className={s.view}>
-              {c.slug === "globalshapers" ? (
-                <Globe active={isNear} />
-              ) : c.slug === "aic" ? (
-                <img className={s.page} src="/media/communities/aic.webp" width={1920} height={1062} loading="lazy" alt="The AI Collective Seattle site: How We Gather, over four photos of its events" />
-              ) : (
-                <img src="/media/communities/cseed.webp" width={1600} height={1026} loading="lazy" alt="About thirty cseed members in a classroom, smiling and making a C shape with their hands" />
-              )}
-            </div>
+        <div className={s.frame}>
+          <a className={s.bar} href={c.href} target="_blank" rel="noreferrer">
+            <span>{new URL(c.href).host.replace(/^www\./, "")}</span>
+            <span>
+              open<span className="sr"> {c.name} in a new tab</span>
+            </span>
+          </a>
+          <div className={s.view}>
+            {c.slug === "globalshapers" ? (
+              <Globe active={isNear} />
+            ) : c.slug === "shapers" ? (
+              <img src="/media/communities/shapers.webp" width={1920} height={1058} loading="lazy" style={{ objectPosition: "top" }} alt="The Shapers AI site: Real businesses, real local impact, with its first client, SpringRoll House in Seattle" />
+            ) : c.slug === "aic" ? (
+              <img className={s.page} src="/media/communities/aic.webp" width={1920} height={1062} loading="lazy" alt="The AI Collective Seattle site: How We Gather, over four photos of its events" />
+            ) : (
+              <img src="/media/communities/cseed.webp" width={1600} height={1026} loading="lazy" alt="About thirty cseed members in a classroom, smiling and making a C shape with their hands" />
+            )}
           </div>
-        ) : (
-          <LiveSite src={c.href} title={c.name} />
-        )}
+        </div>
       </div>
       <h3>
         <a href={c.href} target="_blank" rel="noreferrer">
