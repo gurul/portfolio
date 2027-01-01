@@ -146,7 +146,7 @@ export const WORK = [
   { org: "MIT Critical Data", role: "Artificial Intelligence Safety Research Fellow", when: "Aug 2024 – Oct 2024", stage: "research", what: "Pipelines to study how disease and demographics appear in LLM pretraining data: three model families, four languages, set against health statistics." },
   { org: "PwC", role: "Digital Strategy Consultant Extern", when: "Aug 2024 – Oct 2024", stage: "product", what: "Designed and pitched a platform for Goodwill Industries of the Southern Piedmont that turns its trainee data into portfolios made for employers to read." },
   { org: "Comma Capital", role: "Venture Fellow", when: "Jun 2025 – Aug 2025", stage: "product", what: "One of 30 fellows chosen to learn early-stage company building, mentored by leaders at OpenAI, Andreessen Horowitz, Ramp and Kleiner Perkins." },
-  { org: "AfterQuery", role: "Strategic Projects Intern", when: "Jan 2026 – Mar 2026", stage: "evaluation", what: "Institutional partnerships, data lab pricing, operations and technical data research. Built the IDE-Bench dashboard and a CRM that raised conversion 23%." },
+  { org: "AfterQuery", role: "Strategic Projects Intern", when: "Jan 2026 – Mar 2026", stage: "evaluation", what: "Institutional partnerships, data pricing, operations and technical research. Built the IDE-Bench dashboard and a CRM that raised conversion 23%." },
   { org: "Era", role: "Artificial Intelligence Engineer", when: "Jun 2026 – present", stage: "product", what: "Memory, voice and agent systems, plus an AI hardware creation platform. A self-updating knowledge base cut discovery time 45% and integration errors 6%." },
 ] as const;
 
