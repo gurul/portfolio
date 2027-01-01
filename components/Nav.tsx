@@ -37,6 +37,7 @@ export default function Nav() {
       <header ref={bar} className={s.nav}>
         <Link href="/" className={s.home} aria-label="guru, home">
           guru
+          <img src="/media/sun.png" alt="" width={26} height={26} />
         </Link>
         <nav aria-label="Main">
           <ul className={s.links}>
