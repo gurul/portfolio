@@ -31,18 +31,7 @@ export default async function About() {
         </div>
 
         <dl className={s.facts}>
-          <div id="research">
-            <dt>Research</dt>
-            {RESEARCH.map((r) => (
-              <dd key={r.href}>
-                <Out href={r.href}>{r.title}</Out>
-                <span>
-                  {r.journal}, {r.published.slice(0, 4)}
-                </span>
-              </dd>
-            ))}
-          </div>
-          <div>
+          <div className={s.recognition}>
             <dt>Recognition</dt>
             {AWARDS.map((a) => (
               <dd key={a.what}>
@@ -53,6 +42,17 @@ export default async function About() {
                     {a.for && `, for ${a.for}`}
                   </span>
                 )}
+              </dd>
+            ))}
+          </div>
+          <div id="research">
+            <dt>Research</dt>
+            {RESEARCH.map((r) => (
+              <dd key={r.href}>
+                <Out href={r.href}>{r.title}</Out>
+                <span>
+                  {r.journal}, {r.published.slice(0, 4)}
+                </span>
               </dd>
             ))}
           </div>
