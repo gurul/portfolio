@@ -100,7 +100,7 @@ export default function Work({ active }: SceneProps) {
       <header className={s.head}>
         <h2 id="work-title">from research to product</h2>
         <div className={s.intro}>
-          <p>my work experience, from foundational research to product building and engineering.<span className={s.about}> the same dots redraw themselves for each job. they are drawings, not data.</span></p>
+          <p>my work experience, from foundational research to product building and engineering.</p>
           <p className={s.school}>
             {EDUCATION.school}, {EDUCATION.degree}, {EDUCATION.when}
           </p>
