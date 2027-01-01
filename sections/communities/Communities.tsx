@@ -11,29 +11,25 @@ type Community = (typeof COMMUNITIES)[number];
 function Panel({ c }: { c: Community }) {
   const [near, isNear] = useInView<HTMLElement>("600px 0px");
   return (
-    <article ref={near} className={s[c.slug]}>
-      {c.slug === "cseed" ? (
-        <img className={s.photo} src="/media/communities/cseed.webp" width={1600} height={1026} loading="lazy" alt="About thirty cseed members in a classroom, smiling and making a C shape with their hands" />
-      ) : c.slug === "globalshapers" ? (
-        <div className={s.globe}>
+    <article ref={near}>
+      <div className={s.panel}>
+        {c.slug === "cseed" ? (
+          <img src="/media/communities/cseed.webp" width={1600} height={1026} loading="lazy" alt="About thirty cseed members in a classroom, smiling and making a C shape with their hands" />
+        ) : c.slug === "globalshapers" ? (
           <Globe active={isNear} />
-        </div>
-      ) : (
-        <div className={s.site}>
+        ) : (
           <LiveSite src={c.href} title={c.name} active={isNear} />
-        </div>
-      )}
-      <div>
+        )}
+      </div>
       <h3>
         <a href={c.href} target="_blank" rel="noreferrer">
           {c.name}
-        </a>{" "}
+        </a>
         <span>
           {c.role}, {c.when}
         </span>
       </h3>
       <p>{c.what}</p>
-      </div>
     </article>
   );
 }

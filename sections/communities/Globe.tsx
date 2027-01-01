@@ -114,7 +114,6 @@ export default function Globe({ active }: SceneProps) {
         ))}
       </div>
       <div className={s.foot}>
-        <p>spin it. my hub was Seattle; Shapers AI found partners in India, China and Germany.</p>
         <div className={s.places}>
           {PLACES.map((p, i) => (
             <button key={p.name} type="button" aria-pressed={pick === i} onClick={() => look(i)}>
