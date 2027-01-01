@@ -35,11 +35,11 @@ const CODE = [
 ];
 const PATH = CODE.map((row, y) => [...row].map((c, x) => (c === "1" ? `M${x} ${y}h1v1h-1z` : "")).join("")).join("");
 
-export type Session = { id: "promise" | "hug" | "laugh"; asks: string[] };
+export type Session = { id: "bail" | "met" | "swap"; asks: string[] };
 export const SESSIONS: Session[] = [
-  { id: "promise", asks: ["who is more likely to bail on plans?", "what is one stupid thing you would 100% do together?", "would you be stranded on an island with each other, why or why not?", "when do you feel most connected to each other?"] },
-  { id: "hug", asks: ["how did you first meet, tell me your pov.", "who is more dramatic?", "who gives better advice?", "what is something you admire in each other?"] },
-  { id: "laugh", asks: ["what was your favorite device from your childhood?", "what would your computer look like if it had your personality?", "in your wildest imagination, what would your dream device be?", "what's one thing a computer should never be allowed to do?"] },
+  { id: "bail", asks: ["who is more likely to bail on plans?", "who gives better advice?", "would you be stranded on an island with each other, why or why not?", "what is something you admire in each other?"] },
+  { id: "met", asks: ["how did you first meet, tell me your pov.", "what is one stupid thing you would 100% do together?", "would you be stranded on an island with each other, why or why not?", "if you switched lives for a week, what would go wrong?"] },
+  { id: "swap", asks: ["if you switched lives for a week what would go wrong?", "who gives better advice? about what?", "who is more dramatic?", "what is one stupid thing you would 100% do together?"] },
 ];
 export const photo = (id: string, i: number) => `/media/storeybox/${id}-${i + 1}.webp`;
 

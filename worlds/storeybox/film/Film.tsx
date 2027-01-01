@@ -4,7 +4,7 @@ import { ease, go, mix } from "@/lib/film";
 import Strip, { photo, QR, SESSIONS, shot, STRIP } from "./Strip";
 
 // One visit to the booth: a question, four photos, the printed strip, then the story playing back.
-// Every photo and question is from a real strip.
+// Every photo and question is from a strip shown on booth.storeybox.co.
 export const LENGTH = 500;
 const SNAP = [58, 90, 110, 128]; // the four flashes
 const T = { print: 152, deal: 170, say: 188, scan: 272, open: 314, wall: 352, name: 428 };
@@ -75,7 +75,7 @@ export default function Film() {
               </div>
             );
           })}
-          <div style={{ position: "absolute", left: narrow ? 56 : 84, top: narrow ? 72 : 0, bottom: narrow ? "auto" : 0, display: "grid", alignContent: "center", color: "#0b0b0b", fontSize: narrow ? 128 : Math.min(136, (w * 0.57 - 330) / 4.9), lineHeight: 1, transform: `translateX(${-scan * w * 0.7}px)` }}>
+          <div style={{ position: "absolute", left: narrow ? 56 : 84, top: narrow ? 72 : 0, bottom: narrow ? "auto" : 0, display: "grid", alignContent: "center", color: "#0b0b0b", fontSize: narrow ? 128 : Math.min(136, (w * 0.57 - 380) / 4.9), lineHeight: 1, transform: `translateX(${-scan * w * 0.7}px)` }}>
             {SAY.map((line, r) => (
               <div key={r} style={{ display: "flex", columnGap: "0.24em" }}>
                 {line.map((word, i) => <Word key={word} t={go(f, T.say + (r * 2 + i) * 3.4, T.say + 18 + (r * 2 + i) * 3.4)}>{word}</Word>)}
@@ -135,13 +135,13 @@ function Wall({ f, w, h, narrow }: { f: number; w: number; h: number; narrow: bo
   const gap = 22;
   const mid = { x: (cols - 1) / 2, y: (rows - 1) / 2 };
   return (
-    <div style={{ position: "absolute", left: "50%", top: "50%", transform: `scale(${k}) rotate(${-5 * t}deg) translateY(${(f - T.wall) * -1.4 * t}px)` }}>
+    <div style={{ position: "absolute", left: "50%", top: "50%", transform: `scale(${k}) rotate(${-5 * t}deg) translate(${narrow ? -0.21 * tile.w * (1 - t) : 0}px, ${(f - T.wall) * -1.4 * t}px)` }}>
       {Array.from({ length: cols * rows }, (_, i) => {
         const x = (i % cols) - mid.x;
         const y = Math.floor(i / cols) - mid.y;
         const here = x === 0 && y === 0;
         if (t === 0 && !here) return null;
-        const who = here ? "laugh" : SESSIONS[(i * 2 + Math.floor(i / cols)) % 3].id;
+        const who = here ? "swap" : SESSIONS[(i * 2 + Math.floor(i / cols)) % 3].id;
         const step = Math.floor((f + i * 5) / (here ? 7 : 9)) % 4; // four frames, looped, like a flip book
         return (
           <div key={i} style={{ position: "absolute", width: tile.w, height: tile.h, left: x * (tile.w + gap * 2) - tile.w / 2, top: y * (tile.h + gap * 2) - tile.h / 2, overflow: "hidden", borderRadius: 40 * t, background: "#1a1a1a" }}>
