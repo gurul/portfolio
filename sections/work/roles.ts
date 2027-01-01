@@ -8,7 +8,7 @@ const EXTRA: { short: string; site: string; pic: string }[] = [
   { short: "MIT IMES", site: "imes.mit.edu", pic: "imes" },
   { short: "Quadrant", site: "quadranttechnologies.com", pic: "quadrant" },
   { short: "MIT Critical Data", site: "criticaldata.mit.edu", pic: "critical" },
-  { short: "PwC", site: "pwc.com", pic: "pwc" },
+  { short: "PwC", site: "pwc.com", pic: "pwc-home" },
   { short: "Comma Capital", site: "comma.vc", pic: "comma" },
   { short: "AfterQuery", site: "afterquery.com", pic: "afterquery" },
   { short: "Era", site: "era.world", pic: "era" },
