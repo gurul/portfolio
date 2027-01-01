@@ -1,4 +1,4 @@
-import { AWARDS, LINKS, PERSON, RESEARCH } from "@/lib/content";
+import { AWARDS, LINKS, RESEARCH } from "@/lib/content";
 import { totalContributions } from "@/lib/github";
 import s from "./about.module.css";
 
@@ -15,7 +15,7 @@ export default async function About() {
       <div className={s.body}>
         <img className={s.man} src="/media/about/vitruvian.webp" width={1200} height={1315} loading="lazy" alt="Leonardo's Vitruvian Man, drawn in gold" />
         <h2 id="about-title">
-          My name is <Out href={LINKS.instagram}>{PERSON.fullName}</Out>, or Guru (<span lang="te">{PERSON.native}</span>) for short.
+          I&rsquo;m a product-focused engineer, and curious about everything else.
         </h2>
         <div className={s.prose}>
           <p>I love reading, writing, designing, dancing, working out, playing sports, making music and spending quality time with loved ones.</p>
