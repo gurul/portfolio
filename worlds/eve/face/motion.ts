@@ -78,7 +78,8 @@ export class FaceMotion {
       this.winked = expression.id;
       this.winkAt = now;
     }
-    const winking = expression?.label === "wink" && (still || now - this.winkAt < 0.65);
+    const since = now - this.winkAt;
+    const winking = expression?.label === "wink" && (still || (since > 0.1 && since < 0.72));
     const act = expression ? pose(expression.label, now - this.shownAt, still) : null;
 
     if (still) this.target = { x: 0, y: 0 };
@@ -111,7 +112,7 @@ export class FaceMotion {
 
     if (expression && this.nextBlink > now + form.blink + 1) this.nextBlink = now + pick(form.blink, form.blink + 1);
     const shutFor = expression ? form.blinkShut : 0.11;
-    if (!still && !winking) {
+    if (!still && !(expression?.label === "wink" && since < 0.72)) {
       if (now >= this.nextBlink) {
         if (act?.blinks ?? true) this.blinkUntil = now + shutFor;
         this.nextBlink = now + (expression ? pick(form.blink, form.blink + 1) : pick(2.6, 6));

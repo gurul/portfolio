@@ -15,7 +15,7 @@ const FEEL: [number, Label][] = [
   [0, "calm"], [8, "surprised"], [T.hello + 6, "excited"], [T.lights + 4, "curious"], [T.lit, "surprised"], [T.lit + 20, "happy"],
   [T.music + 4, "curious"], [T.beat, "laughing"], [T.mac + 4, "surprised"], [T.desk, "curious"], [T.tidy, "proud"],
   [T.place + 4, "curious"], [T.pin, "proud"], [T.build + 4, "curious"], [T.green, "happy"], [T.film + 4, "surprised"], [T.home, "curious"], [T.on + 36, "proud"], [T.pika + 4, "excited"], [T.drive + 46, "laughing"],
-  [T.price + 4, "curious"], [T.low, "surprised"], [T.low + 14, "excited"], [T.yes + 4, "curious"], [T.got, "wink"], [T.night + 4, "flattered"], [T.dark + 6, "sleepy"],
+  [T.price + 4, "curious"], [T.low, "surprised"], [T.low + 14, "excited"], [T.yes + 4, "curious"], [T.got, "calm"], [T.got + 15, "wink"], [T.night + 4, "flattered"], [T.dark + 6, "sleepy"],
 ];
 /** Where eve looks, in points from straight ahead. */
 const LOOK: [number, number, number][] = [

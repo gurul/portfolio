@@ -36,7 +36,7 @@ const STYLES: Record<Label, Style> = {
   skeptical: S(58, 96, 94, 18, "none", 4, { curious: true }),
   frustrated: S(70, 70, 94, 16, "brow", 2),
   excited: S(110, 110, 104, 26, "smile", 1),
-  wink: S(96, 96, 96, 22, "none", 4),
+  wink: S(96, 96, 96, 26, "none", 4),
   laughing: S(94, 94, 100, 22, "smile", 3, { depth: 1.4, easeIn: 40 }),
   sleepy: S(40, 40, 96, 18, "flat", 6, { blinkShut: 0.4 }),
   confused: S(100, 88, 92, 22, "none", 3),
@@ -96,6 +96,14 @@ export function pose(label: Label, seconds: number, still: boolean): Pose {
   const t = Math.max(seconds, 0);
   const p: Pose = { left: s.left, right: s.right, gaze: null, jx: 0, jy: 0, closed: 0, shut: 0, blinks: true, marks: [] };
   switch (label) {
+    case "wink":
+      // a small wide-eyed lift, a dip as the lid comes down, then the eye springs open a little too far
+      if (still) break;
+      p.left = track(t, [[0, 96], [0.1, 106], [0.24, 90], [0.72, 90], [0.88, 102], [1.06, 96]]);
+      p.right = track(t, [[0, 96], [0.1, 106], [0.24, 96], [0.72, 96], [0.9, 108], [1.08, 96]]);
+      p.jy = track(t, [[0, 0], [0.1, -5], [0.24, 5], [0.4, 2], [0.72, 2], [0.88, -3], [1.06, 0]]);
+      p.blinks = t > 1.3;
+      break;
     case "laughing":
       p.blinks = false;
       if (!still) p.jy = t < 1.2 ? -4 * Math.sin(TAU * 5 * t) : -2 * Math.sin(TAU * 2 * (t - 1.2));

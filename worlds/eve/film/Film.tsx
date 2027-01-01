@@ -18,9 +18,9 @@ const ROOMS: [at: number, colour: string, from: "top" | "bottom"][] = [
 const ASKS: [at: number, until: number, words: string][] = [
   [T.lights, T.lit + 6, "turn on the lights"], [T.music, T.beat + 4, "play something good"], [T.mac, T.desk, "get my week ready"],
   [T.place, T.map, "where was that ramen place?"], [T.build, T.rows, "is my code done?"], [T.film, T.home, "movie night!"], [T.pika, T.drive - 2, "let me drive pika"],
-  [T.price, T.sale - 2, "are those tickets any cheaper?"], [T.yes, T.got + 2, "yes, get them"], [T.night, T.dark + 8, "goodnight eve"],
+  [T.price, T.sale - 2, "are those tickets any cheaper?"], [T.yes, T.got, "yes, get them"], [T.night, T.dark + 8, "goodnight eve"],
 ];
-const SAYS: [at: number, until: number, words: string][] = [[T.hello, T.lights - 6, "hey! nice to meet you."], [T.pin + 2, T.place + 84, "right here. you loved it."], [T.green, T.build + 82, "yep, all green."]];
+const SAYS: [at: number, until: number, words: string][] = [[T.hello, T.lights - 6, "hey! nice to meet you."], [T.pin + 2, T.place + 84, "right here. you loved it."], [T.green, T.build + 82, "yep, all green."], [T.got + 9, T.night - 6, "got them."]];
 /** Where the eyes sit (shares of the width and height) and their size, from each moment on. */
 const SEATS = (narrow: boolean): [at: number, x: number, y: number, k: number][] => [
   [0, 0.5, 0.37, 1], [T.desk - 4, 0.5, 0.15, 0.5], [T.tidy, narrow ? 0.27 : 0.34, 0.15, 0.5], [T.place - 8, 0.5, 0.37, 1],
@@ -108,18 +108,14 @@ function Bars({ f, w, h }: { f: number; w: number; h: number }) {
 
 /** A ticket price eve has been watching. Nothing is bought until someone says yes. */
 function Price({ f, h, size, low }: { f: number; h: number; size: number; low: number }) {
-  if (f < T.sale - 4 || f > T.dark + 14) return null;
+  if (f < T.sale - 4 || f >= T.got) return null;
   const inn = spring({ frame: f - T.sale + 4, fps: 30, config: { damping: 15, stiffness: 130, mass: 0.8 } });
   const fall = go(f, T.sale + 14, T.low, Easing.bezier(0.5, 0, 0.1, 1));
   const aside = go(f, T.yes - 4, T.yes + 10, ease);
-  const gone = go(f, T.night - 8, T.night + 4, ease);
-  const got = f >= T.got;
   const hit = f < T.low ? 0 : Math.exp(-(f - T.low) / 5) * Math.sin((f - T.low) * 1.1);
-  const back = got ? spring({ frame: f - T.got, fps: 30, config: { damping: 11, stiffness: 190, mass: 0.7 } }) : 0;
-  const away = aside * (1 - back) + gone;
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: low, height: 0, display: "flex", justifyContent: "center", alignItems: "center", fontSize: size, lineHeight: 1, letterSpacing: "-0.065em", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", transform: `translateY(${(1 - inn) * h * 0.5 + away * h * 0.5}px) scale(${1 + hit * 0.16})` }}>
-      {got ? "got them" : `$${Math.round(mix(240, 86, fall))}`}
+    <div style={{ position: "absolute", left: 0, right: 0, top: low, height: 0, display: "flex", justifyContent: "center", alignItems: "center", fontSize: size, lineHeight: 1, letterSpacing: "-0.065em", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", transform: `translateY(${(1 - inn) * h * 0.5 + aside * h * 0.5}px) scale(${1 + hit * 0.16})` }}>
+      {`$${Math.round(mix(240, 86, fall))}`}
     </div>
   );
 }

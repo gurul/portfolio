@@ -26,10 +26,10 @@ export function drawFace(ctx: Ctx, f: Frame, g: Geometry, k: number, width: numb
   });
   boxes.forEach((box, i) => {
     const collapsed = box.h <= 12 * px;
-    if ((i && f.wink > 0.5 && collapsed) || (f.closed > 0.5 && collapsed)) {
+    if (i && f.wink > 0.01) return winkEye(ctx, box, f, g, k, px);
+    if (f.closed > 0.5 && collapsed) {
       ctx.lineWidth = 4 * px;
       lid(ctx, box, px);
-      if (i && f.wink > 0.5) brow(ctx, boxes[0], px);
       return;
     }
     eye(ctx, box, i === 0, f, g, k, px);
@@ -51,14 +51,17 @@ function eye(ctx: Ctx, b: Box, isLeft: boolean, f: Frame, g: Geometry, k: number
   const inner = isLeft ? b.x + b.w : b.x;
   if (f.droop > 0.01) triangle(ctx, b, outer, (f.droop * b.h) / 2);
   if (f.brow > 0.01) triangle(ctx, b, inner, (f.brow * b.h) / 2);
-  if (f.smile > 0.01) {
-    const lidH = Math.max(b.h, g.h * k);
-    const lidW = b.w + 2;
-    ctx.beginPath();
-    ctx.roundRect(b.x - 1, b.y + b.h - (f.smile * b.h) / 2 + 1, lidW, lidH, Math.min(corner + (lidW / 2 - corner) * arch, lidH / 2));
-    ctx.fill();
-  }
+  if (f.smile > 0.01) smileLid(ctx, b, f.smile, corner, g, k, arch);
   ctx.globalCompositeOperation = "source-over";
+}
+
+/** The cheek under a smiling eye. */
+function smileLid(ctx: Ctx, b: Box, smile: number, corner: number, g: Geometry, k: number, arch = 0) {
+  const lidH = Math.max(b.h, g.h * k);
+  const lidW = b.w + 2;
+  ctx.beginPath();
+  ctx.roundRect(b.x - 1, b.y + b.h - (smile * b.h) / 2 + 1, lidW, lidH, Math.min(corner + (lidW / 2 - corner) * arch, lidH / 2));
+  ctx.fill();
 }
 
 /** A lid over the eye's top, with the corner at `x` pulled down by `depth`. */
@@ -89,14 +92,37 @@ function lid(ctx: Ctx, b: Box, px: number) {
   ctx.stroke();
 }
 
-function brow(ctx: Ctx, b: Box, px: number) {
-  const span = b.w * 0.75;
+/** The winking eye: the same rounded eye, bowed into a thick arch as it shuts, so no frame swaps one shape for another. */
+function winkEye(ctx: Ctx, b: Box, f: Frame, g: Geometry, k: number, px: number) {
+  const h = Math.max(b.h, 22 * px);
+  const corner = Math.min(g.corner * k * f.corner, h / 2, b.w / 2);
+  const flat = clamp(1 - (h - 22 * px) / (26 * px)); // it bends only once it is nearly shut
+  const bow = 12 * px * f.wink * flat * flat;
+  const mid = b.y + b.h / 2 + bow / 2;
+  const n = 48;
+  const edge = (i: number, side: 1 | -1) => {
+    const u = -Math.cos((Math.PI * i) / n); // closer together at the ends, where the corners turn
+    const into = Math.max(corner - (1 - Math.abs(u)) * (b.w / 2), 0);
+    const half = h / 2 - corner + Math.sqrt(Math.max(corner * corner - into * into, 0));
+    // the middle follows the curve, and the round ends carry straight on from it
+    const core = b.w / 2 - corner;
+    const x = (u * b.w) / 2;
+    const on = clamp(x, -core, core);
+    const v = core > 0 ? on / core : 0;
+    const slope = core > 0 ? (2 * bow * v) / core : 0;
+    const long = Math.hypot(1, slope);
+    const past = x - on;
+    ctx.lineTo(b.x + b.w / 2 + on + (past - side * half * slope) / long, mid - bow * (1 - v * v) + (past * slope + side * half) / long);
+  };
   ctx.beginPath();
-  for (let i = 0; i <= 32; i++) {
-    const t = i / 32;
-    ctx.lineTo(b.x + (b.w - span) / 2 + span * t, b.y - 8 * px - 10 * px * t + (rise((span * t) / px, span / px) * px) / 3);
-  }
-  ctx.stroke();
+  for (let i = 0; i <= n; i++) edge(i, -1);
+  for (let i = n; i >= 0; i--) edge(i, 1);
+  ctx.fill();
+  const smile = f.smile * (1 - f.wink);
+  if (smile <= 0.01) return;
+  ctx.globalCompositeOperation = "destination-out";
+  smileLid(ctx, { ...b, y: mid - h / 2, h }, smile, corner, g, k);
+  ctx.globalCompositeOperation = "source-over";
 }
 
 function drawMark(ctx: Ctx, m: Mark, [l, r]: Box[], px: number, width: number, height: number) {
