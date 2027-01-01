@@ -142,7 +142,7 @@ export default function Bench() {
       <header>
         <div>
           <h2 id="bench-title">the bench</h2>
-          <p>hardware I build and tinker with, shown to you by my robot arm.</p>
+          <p>hardware projects I build and tinker with, shown to you by my robot arm.</p>
         </div>
         <p key={told.slug} className={s.told}>
           <strong>{told.name}</strong> <span>{told.kind}</span>
