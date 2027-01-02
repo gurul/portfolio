@@ -13,7 +13,7 @@ export default function World() {
             the lights, music and TV, watches prices and tickets, and remembers what you tell it.
           </p>
           <p>
-            Sending, deleting, buying and publishing wait for your yes. Code enforces that, not a model.
+            Sending, deleting, buying and publishing wait for your yes. Code enforces that.
           </p>
           <p>
             These are the same eyes eve has in the app and on a small desk robot, with the same expressions, redrawn for the web.
