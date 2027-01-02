@@ -1,4 +1,4 @@
-import { AWARDS, LINKS, PERSON, RESEARCH } from "@/lib/content";
+import { AWARDS, EDUCATION, LINKS, PERSON, RESEARCH } from "@/lib/content";
 import { totalContributions } from "@/lib/github";
 import s from "./about.module.css";
 
@@ -31,6 +31,15 @@ export default async function About() {
         </div>
 
         <dl className={s.facts}>
+          <div id="education">
+            <dt>Education</dt>
+            <dd>
+              {EDUCATION.school}
+              <span>
+                {EDUCATION.degree}, {EDUCATION.when}
+              </span>
+            </dd>
+          </div>
           <div className={s.recognition}>
             <dt>Recognition</dt>
             {AWARDS.map((a) => (
